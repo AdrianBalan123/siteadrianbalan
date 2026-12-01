@@ -16,8 +16,8 @@ const PAGES = { '/': 'Prima pagină', '/despre': 'Despre', '/servicii': 'Servici
 const EVENTS = [
   ['call', 'Au apăsat „Sună”'],
   ['whatsapp', 'Au deschis WhatsApp'],
-  ['form', 'Au trimis formularul de programare'],
-  ['book', 'Au apăsat „Programează o ședință”'],
+  ['form', 'Au trimis formularul de contact'],
+  ['book', 'Au apăsat „Contactează-mă”'],
   ['maps', 'Au deschis harta cabinetului'],
   ['read', 'Au citit un articol până la final'],
   ['faq', 'Au deschis o întrebare frecventă'],

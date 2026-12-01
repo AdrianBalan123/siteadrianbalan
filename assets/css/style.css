@@ -31,7 +31,7 @@
   --sans: 'Lexend Variable', system-ui, sans-serif;
 
   --wrap: 1180px;
-  --gutter: clamp(16px, 4vw, 40px);
+  --gutter: clamp(20px, 5vw, 40px);
   --r-sm: 12px;
   --r-md: 16px;
   --shadow: 0 12px 32px -8px rgba(45, 55, 72, 0.05);
@@ -51,6 +51,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background-color: transparent;
   /* every page except the landing (which has its own moving gradient): the same mood at the top,
      sage in the corners and a faint rose glow, fading into the plain cream where the reading starts */
@@ -659,8 +660,9 @@ html:active-view-transition-type(to-landing)::view-transition-new(root) {
   width: min(560px, 40vw);
   height: clamp(120px, calc(100vh - 480px), 500px);
   height: clamp(120px, calc(100svh - 480px), 500px);
-  /* touch: dragging on the brain turns it; a swipe elsewhere opens Despre (handled in JS) */
-  touch-action: none;
+  /* touch: a sideways drag turns the brain; an up/down swipe is left to the page
+     (it opens Despre), so a finger on the brain never freezes the scroll */
+  touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -2224,9 +2226,11 @@ main:has(.services) .page-head p {
 /* an accordion: every service is a closed card that opens to its details (native <details>) */
 .services {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .service {
+  min-width: 0;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -2274,6 +2278,7 @@ main:has(.services) .page-head p {
 .service h2 {
   font-size: clamp(18px, 2vw, 23px);
   line-height: 1.3;
+  overflow-wrap: break-word;
 }
 .svc-summary {
   display: block;
@@ -2302,7 +2307,7 @@ main:has(.services) .page-head p {
 }
 .service-body {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(20px, 4vw, 56px);
   padding: 4px clamp(16px, 3vw, 28px) clamp(20px, 3vw, 28px);
 }
@@ -2316,10 +2321,7 @@ main:has(.services) .page-head p {
   hyphens: auto;
   -webkit-hyphens: auto;
 }
-.service .tags {
-  margin-top: 14px;
-}
-/* left column: text, tags and the note; right column: the list, then the booking button
+/* left column: text and the note; right column: the list, then the booking button
    at the bottom, level with the end of the note */
 .svc-left,
 .svc-right {
@@ -2332,9 +2334,15 @@ main:has(.services) .page-head p {
 .service .svc-left .note {
   margin-top: 18px;
 }
+/* the button's label may wrap on narrow screens (buttons are single-line elsewhere) */
 .svc-book {
   margin-top: auto;
   justify-content: center;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+  padding-block: 10px;
 }
 /* desktop: the open card's content starts under the title, not under the icon — one clean left edge */
 @media (min-width: 861px) {
@@ -2411,7 +2419,7 @@ main:has(.services) .page-head p {
 }
 @media (max-width: 860px) {
   .service-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* phones: compact cards (smaller icons, the one-liner capped at two lines, a tighter list inside) */
@@ -2549,6 +2557,61 @@ main:has(.services) .page-head p {
 @media (max-width: 420px) {
   .contact-card .actions {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Contact page order: phone, WhatsApp and address, then the map, then the form */
+.contact-grid {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+.contact-direct {
+  justify-content: center;
+}
+.contact-direct h2.label {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.contact-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.contact-address > div {
+  min-width: 0;
+}
+.contact-card .contact-address address {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.contact-address .text-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 14.5px;
+}
+.contact-map,
+.contact-map iframe {
+  min-height: 340px;
+}
+.contact-form-wrap {
+  margin-top: 24px;
+}
+.contact-form-wrap .booking-form {
+  max-width: 780px;
+  margin-inline: auto;
+}
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-map,
+  .contact-map iframe {
+    min-height: 280px;
   }
 }
 

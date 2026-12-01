@@ -1,15 +1,18 @@
 // Conținutul editabil al site-ului: date de contact, meniu, recenzii, servicii.
-// La servicii: `icon` și `summary` apar pe cardul închis, `tags` în cardul deschis;
+// La servicii: `icon` și `summary` apar pe cardul închis;
 // fiecare punct din `items` e [iconiță, text].
 // După o modificare aici, rulează: node scripts/genereaza.mjs
 
 export const SITE = {
   name: 'Adrian Bălan',
+  // titulatura de lângă nume, folosită peste tot pe site (antet, subsol, date pentru Google)
   role: 'Psiholog clinician',
   url: 'https://www.balanadrian.ro', // adresa publică, folosită în sitemap și Open Graph
   phoneDisplay: '0720 754 920',
   phoneTel: '+40720754920',
   whatsapp: 'https://wa.me/40720754920',
+  // mesajul cu care se deschide WhatsApp din butoanele de pe site (vizitatorul îl poate schimba înainte să-l trimită)
+  whatsappText: 'Bună ziua! Vă scriu de pe site-ul balanadrian.ro și aș dori mai multe informații despre o ședință.',
   address: 'Strada Aristide Demetriade nr. 1/3, 300088 Timișoara',
   // harta din pagina Contact caută fișa cabinetului de pe Google Maps (nume + adresă)
   mapsQuery: 'Adrian Bălan - Cabinet Individual de Psihologie Clinică, Strada Aristide Demetriade nr 1/3, 300088 Timișoara',
@@ -57,7 +60,6 @@ export const SERVICES = [
     id: 'interventie',
     icon: 'heart',
     summary: 'Depresie, anxietate, ADHD, traumă, reglare emoțională și sexualitate.', // apare pe cardul închis
-    tags: ['Depresie', 'Anxietate', 'ADHD', 'Traumă'],
     title: 'Intervenție psihologică și suport emoțional',
     intro:
       'Ofer intervenții bazate pe dovezi științifice pentru depresie, anxietate, ADHD, traumă și dificultăți de reglare emoțională, sprijinind pacienții în procesul de reconectare cu sine și de redescoperire a sensului personal.',
@@ -75,7 +77,6 @@ export const SERVICES = [
     id: 'psihoeducatie',
     icon: 'book',
     summary: 'Instrumente practice pentru stres, burnout și emoții.', // apare pe cardul închis
-    tags: ['Coping', 'Burnout', 'Familie'],
     title: 'Psihoeducație și strategii de coping',
     intro:
       'Consider că înțelegerea propriilor mecanisme emoționale este primul pas către schimbare. Prin psihoeducație, ofer pacienților și familiilor lor informații clare și instrumente practice pentru gestionarea stresului, prevenirea burnout-ului, reglarea emoțiilor și dezvoltarea unei relații mai blânde cu sine.',
@@ -91,7 +92,6 @@ export const SERVICES = [
     id: 'evaluari',
     icon: 'clipboard',
     summary: 'ADHD, depresie, anxietate, traumă și personalitate.', // apare pe cardul închis
-    tags: ['ADHD', 'Personalitate', 'Raport psihologic'],
     title: 'Evaluări psihologice complexe',
     intro:
       'Realizez evaluări clinice și psihodiagnostic cu instrumente standardizate și validate științific, pentru identificarea și clarificarea tulburărilor de tip ADHD, depresiv, anxios sau traumatic, pentru explorarea structurii de personalitate, precum și evaluări și rapoarte psihologice pentru Comisia de Evaluare a Persoanelor Adulte cu Handicap. Evaluarea este un proces atent și empatic, menit nu doar să pună un diagnostic, ci să ofere înțelegere și direcție.',
@@ -108,7 +108,6 @@ export const SERVICES = [
     id: 'identitate',
     icon: 'compass',
     summary: 'Consiliere și raport psihologic pentru persoanele LGBTQIA+.', // apare pe cardul închis
-    tags: ['LGBTQIA+', 'Tranziție de gen'],
     title: 'Consiliere și evaluare pentru afirmarea identității',
     intro:
       'Persoanele LGBTQIA+ care se află în procesul de afirmare a identității pot beneficia de consiliere emoțională, psihoeducație, evaluare și raport psihologic în vederea începerii procesului de tranziție de gen. Abordez aceste demersuri cu respect profund față de autenticitatea fiecărui parcurs personal, însoțind pacienții cu empatie, discreție și sprijin constant.',
@@ -121,7 +120,6 @@ export const SERVICES = [
     id: 'criza',
     icon: 'lifeBuoy',
     summary: 'Suport imediat pentru stabilizare și prevenirea suicidului.', // apare pe cardul închis
-    tags: ['Stabilizare', 'Prevenție'],
     title: 'Intervenție în criză și prevenirea suicidului',
     intro:
       'În situațiile de criză emoțională, ofer suport imediat pentru stabilizarea emoțională și reducerea riscului suicidar, creând un spațiu de siguranță în care persoana poate fi ascultată, înțeleasă și conținută. Intervenția în astfel de momente vizează nu doar diminuarea suferinței, ci și reconectarea cu resursele personale și accesul la sprijinul terapeutic continuu.',

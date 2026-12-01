@@ -288,16 +288,28 @@
     window.addEventListener('wheel', function (e) {
       if (e.deltaY > 10 && nearTop()) go();
     }, { passive: true });
-    var ty = null;
-    window.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
-    window.addEventListener('touchmove', function (e) {
-      if (document.querySelector('.hero-brain.is-dragging')) return; // turning the brain, not swiping
-      if (ty !== null && ty - e.touches[0].clientY > 60 && nearTop()) go();
+    // Touch: the page opens Despre once the finger lifts after a clear upward swipe (long enough or
+    // quick, and more vertical than sideways), never in the middle of the gesture, so the browser's
+    // own scrolling is never interrupted. A sideways drag on the brain only turns it.
+    var t0 = null;
+    window.addEventListener('touchstart', function (e) {
+      var t = e.touches[0];
+      t0 = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+    }, { passive: true });
+    window.addEventListener('touchcancel', function () { t0 = null; }, { passive: true });
+    window.addEventListener('touchend', function (e) {
+      if (!t0) return;
+      var t = e.changedTouches[0];
+      var dy = t0.y - t.clientY, dx = Math.abs(t.clientX - t0.x), dt = Date.now() - t0.at;
+      t0 = null;
+      if (dy > 40 && dy > dx * 1.3 && (dy > 90 || dt < 450) && nearTop()) go();
     }, { passive: true });
   }
 
-  // Despre: dacă ai venit de pe prima pagină, scroll în sus (sau glisare în jos) când ești sus
-  // de tot te duce înapoi. Doar dacă pagina stătea deja sus, nu când ajungi sus din inerție.
+  // Despre: dacă ai venit de pe prima pagină, scroll în sus cu rotița când ești sus de tot te duce
+  // înapoi. Doar dacă pagina stătea deja sus, nu când ajungi sus din inerție. Pe ecranele tactile
+  // nu: acolo glisarea în jos e a browserului (efectul elastic, reîncărcarea), iar înapoi merge
+  // cu gestul obișnuit de „înapoi” sau din meniu.
   (function () {
     if (!isPage(location.pathname, '/despre')) return;
     var ref = '';
@@ -339,13 +351,6 @@
     });
     window.addEventListener('wheel', function (e) {
       if (e.deltaY < -10 && settledAtTop()) back();
-    }, { passive: true });
-    var ty = null;
-    window.addEventListener('touchstart', function (e) {
-      ty = settledAtTop() ? e.touches[0].clientY : null;
-    }, { passive: true });
-    window.addEventListener('touchmove', function (e) {
-      if (ty !== null && e.touches[0].clientY - ty > 70) back();
     }, { passive: true });
   })();
 
@@ -497,7 +502,7 @@
       else if (href.indexOf('tel:') === 0) ev = 'call';
       else if (/wa\.me|whatsapp\.com/.test(href)) ev = 'whatsapp';
       else if (el.classList.contains('map-open') || /google\.[a-z.]+\/maps|maps\.app\.goo/.test(href)) ev = 'maps';
-      else if (/^\/contact[^#]*#programare$/.test(href) && !/^\/contact(\.html)?$/.test(location.pathname)) ev = 'book';
+      else if (/^\/contact([?#]|$)/.test(href) && !/^\/contact(\.html)?$/.test(location.pathname)) ev = 'book';
       else if (el.tagName === 'SUMMARY' && el.closest('.faq-item') && !el.parentNode.open) ev = 'faq';
       if (ev) send({ e: ev });
     },

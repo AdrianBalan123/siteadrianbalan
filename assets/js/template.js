@@ -73,12 +73,15 @@ export const archMark = () =>
   '<svg viewBox="200 15 570 925" aria-hidden="true"><path d="M444 22 583 403h-27L444 90 268 580h-26zM207 432h214v20H207z" fill="currentColor"/><path d="M467 442h88c105 0 165 58 165 126 0 47-20 72-70 102 60 20 100 60 100 125 0 80-60 125-175 125H467z" fill="none" stroke="currentColor" stroke-width="20"/></svg>';
 
 const logo = () =>
-  `<a href="/" class="logo" aria-label="Adrian Bălan, psiholog clinician: pagina principală">${archMark()}<span><span class="logo-name">${esc(SITE.name)}</span><span class="logo-role">${esc(SITE.role)}</span></span></a>`;
+  `<a href="/" class="logo" aria-label="${esc(SITE.name)}, ${esc(SITE.role.toLowerCase())}: pagina principală">${archMark()}<span><span class="logo-name">${esc(SITE.name)}</span><span class="logo-role">${esc(SITE.role)}</span></span></a>`;
 
-const BOOK = '/contact#programare';
+// "Contactează-mă" leads to the Contact page, which starts with the phone, WhatsApp and the address
+const CONTACT = '/contact';
+// WhatsApp with a ready-made first message (the visitor can still change it)
+const waLink = () => `${SITE.whatsapp}?text=${encodeURIComponent(SITE.whatsappText)}`;
 
 export const contactActions = (cls = 'hero-actions') =>
-  `<div class="${cls}"><a class="btn btn-primary" href="${BOOK}">${icon('calendar')} Programează o ședință</a><span class="contact-pair"><a class="btn btn-ghost" href="tel:${SITE.phoneTel}" aria-label="Sună la ${esc(SITE.phoneDisplay)}">${icon('phone')} Sună</a><a class="btn btn-ghost" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a></span></div>`;
+  `<div class="${cls}"><a class="btn btn-primary" href="${CONTACT}">${icon('message')} Contactează-mă</a><span class="contact-pair"><a class="btn btn-ghost" href="tel:${SITE.phoneTel}" aria-label="Sună la ${esc(SITE.phoneDisplay)}">${icon('phone')} Sună</a><a class="btn btn-ghost" href="${waLink()}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a></span></div>`;
 
 export const ctaBox = () =>
   `<aside class="cta-box"><div><h2>Vrei să vorbim?</h2><p>Pentru o discuție preliminară sau o programare, lasă-mi un mesaj sau sună-mă la ${esc(SITE.phoneDisplay)}.</p></div>${contactActions('cta-actions')}</aside>`;
@@ -122,7 +125,7 @@ const businessSchema = () =>
     areaServed: { '@type': 'City', name: 'Timișoara' },
     knowsLanguage: 'ro',
     availableService: SERVICES.map((sv) => ({ '@type': 'MedicalTherapy', name: sv.title })),
-    founder: { '@type': 'Person', '@id': `${SITE.url}/#adrian`, name: 'Adrian Bălan', jobTitle: 'Psiholog clinician', url: `${SITE.url}/despre`, image: `${SITE.url}/assets/img/adrian-balan.jpg` },
+    founder: { '@type': 'Person', '@id': `${SITE.url}/#adrian`, name: 'Adrian Bălan', jobTitle: SITE.role, url: `${SITE.url}/despre`, image: `${SITE.url}/assets/img/adrian-balan.jpg` },
   });
 
 export function layout({ title, description, path = '/', current = '', ogImage = '/assets/img/adrian-balan.jpg', body, type = 'website', head = '', footer = true }) {
@@ -137,7 +140,7 @@ export function layout({ title, description, path = '/', current = '', ogImage =
 <link rel="canonical" href="${esc(SITE.url + path)}">
 <meta property="og:type" content="${type}">
 <meta property="og:locale" content="ro_RO">
-<meta property="og:site_name" content="Adrian Bălan, psiholog clinician">
+<meta property="og:site_name" content="${esc(SITE.name)}, ${esc(SITE.role.toLowerCase())}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(SITE.url + ogImage)}">
@@ -153,8 +156,8 @@ export function layout({ title, description, path = '/', current = '', ogImage =
 <header class="site-header" data-open="false" data-scrolled="false">
 <div class="wrap header-inner">
 ${logo()}
-<nav class="nav" id="main-nav" aria-label="Navigare principală">${nav}<a class="nav-call" href="${BOOK}">Programează o ședință</a></nav>
-<div class="header-cta"><a class="btn btn-primary btn-sm btn-arrow" href="${BOOK}">Programează o ședință ${icon('arrow')}</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Deschide meniul"><span class="i-open">${icon('menu')}</span><span class="i-close" hidden>${icon('close')}</span></button></div>
+<nav class="nav" id="main-nav" aria-label="Navigare principală">${nav}<a class="nav-call" href="${CONTACT}">Contactează-mă</a></nav>
+<div class="header-cta"><a class="btn btn-primary btn-sm btn-arrow" href="${CONTACT}">Contactează-mă ${icon('arrow')}</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Deschide meniul"><span class="i-open">${icon('menu')}</span><span class="i-close" hidden>${icon('close')}</span></button></div>
 </div>
 </header>
 <main id="continut">
@@ -167,14 +170,14 @@ ${logo()}
 <nav aria-label="Navigare în subsol"><ul class="footer-pages">${NAV.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}</ul></nav>
 <ul class="footer-contact" aria-label="Contact">
 <li><a href="tel:${SITE.phoneTel}" aria-label="Sună: ${esc(SITE.phoneDisplay)}" data-tip="${esc(SITE.phoneDisplay)}">${icon('phone')}</a></li>
-<li><a href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer" aria-label="Scrie pe WhatsApp" data-tip="WhatsApp">${icon('whatsapp')}</a></li>
+<li><a href="${waLink()}" target="_blank" rel="noopener noreferrer" aria-label="Scrie pe WhatsApp" data-tip="WhatsApp">${icon('whatsapp')}</a></li>
 <li><a href="${SITE.mapsUrl}" target="_blank" rel="noopener noreferrer" aria-label="Cabinet: ${esc(SITE.address)} (hartă)" data-tip="${esc(SITE.address)}">${icon('pin')}</a></li>
 </ul>
 </div>
-<div class="footer-bottom"><span>© ${new Date().getFullYear()} Adrian Bălan, psiholog clinician · <a href="/confidentialitate">Confidențialitate</a></span><span>Pentru urgențe medicale sau psihiatrice, sună la 112.</span></div>
+<div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}, ${esc(SITE.role.toLowerCase())} · <a href="/confidentialitate">Confidențialitate</a></span><span>Pentru urgențe medicale sau psihiatrice, sună la 112.</span></div>
 </div>
 </footer>` : ''}
-<a class="fab" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer" aria-label="Scrie pe WhatsApp">${icon('whatsapp')}</a>
+<a class="fab" href="${waLink()}" target="_blank" rel="noopener noreferrer" aria-label="Scrie pe WhatsApp">${icon('whatsapp')}</a>
 <a class="fab fab-phone" href="tel:${SITE.phoneTel}" aria-label="Sună: ${esc(SITE.phoneDisplay)}">${icon('phone')}</a>
 ${footer ? `<button class="to-top" type="button" aria-label="Înapoi sus">${icon('arrowUp')}</button>` : ''}
 </body>
@@ -191,8 +194,8 @@ const choice = (v, label = v, ic = '', type = 'checkbox', name = '') => `<label 
 // Fără JavaScript, trimite doar câmpul „text” direct la wa.me.
 export const bookingForm = () =>
   `<form class="booking-form" id="programare" action="${SITE.whatsapp}" method="get" target="_blank">
-<h2>Programează o ședință</h2>
-<p class="form-lead">Lasă-mi câteva cuvinte și revin cu o propunere de programare.</p>
+<h2>Trimite-mi un mesaj</h2>
+<p class="form-lead">Spune-mi pe scurt cu ce te pot ajuta. Îți răspund și, dacă vrei, stabilim împreună o ședință.</p>
 <div class="field-row"><div class="field"><label for="f-nume">Nume</label><input id="f-nume" autocomplete="name" required></div><div class="field"><label for="f-tema">Temă <span>(opțional)</span></label><select id="f-tema"><option value="">Aleg mai târziu</option>${SERVICES.map((s) => `<option>${esc(s.title)}</option>`).join('')}<option>Nu sunt sigur, aș vrea o discuție preliminară</option></select></div></div>
 <fieldset class="field"><legend>Unde? <span>(opțional)</span></legend>
 <div class="choices choices-format" data-group="format">${[['Fizic (Timișoara)', 'pin'], ['Online', 'video']].map(([z, ic]) => choice(z, z, ic, 'radio', 'format')).join('')}</div>
@@ -206,12 +209,14 @@ export const bookingForm = () =>
 <p class="trust-note">${icon('lock')} Mesajul se deschide în WhatsApp, gata de trimis. Nimic nu se salvează pe site.</p>
 </form>`;
 
-const contactInfo = (map = '') =>
-  `<div class="contact-card">
-<div><p class="label">Contact</p><a class="phone-big" href="tel:${SITE.phoneTel}">${esc(SITE.phoneDisplay)}</a></div>
-<div class="actions"><a class="btn btn-primary" href="tel:${SITE.phoneTel}">${icon('phone')} Sună acum</a><a class="btn btn-ghost" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a></div>
-${map ? `<div class="map-block">${map}<div class="map-meta"><span class="map-pin">${icon('pin')}</span><div><p class="map-title">Cabinet psihologic</p><address>${esc(SITE.address)}</address></div><a class="map-open" href="${SITE.mapsUrl}" target="_blank" rel="noopener noreferrer" aria-label="Deschide în Google Maps" title="Deschide în Google Maps">${icon('map')}</a></div></div>` : `<div><p class="label">Adresa cabinetului</p><address>${esc(SITE.address)}</address><p style="margin-top:4px"><a class="text-link" href="${SITE.mapsUrl}" target="_blank" rel="noopener noreferrer">Deschide în Google Maps</a></p></div>`}
-</div>`;
+// Contact: first the direct ways to reach the cabinet (phone, WhatsApp, address), then the map
+const contactInfo = () =>
+  `<section class="contact-card contact-direct" aria-labelledby="contact-t">
+<h2 id="contact-t" class="label">Contact</h2>
+<a class="phone-big" href="tel:${SITE.phoneTel}">${esc(SITE.phoneDisplay)}</a>
+<div class="actions"><a class="btn btn-primary" href="tel:${SITE.phoneTel}">${icon('phone')} Sună-mă</a><a class="btn btn-ghost" href="${waLink()}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Scrie-mi pe WhatsApp</a></div>
+<div class="contact-address"><span class="map-pin">${icon('pin')}</span><div><p class="map-title">Cabinet psihologic</p><address>${esc(SITE.address)}</address><a class="text-link" href="${SITE.mapsUrl}" target="_blank" rel="noopener noreferrer">Deschide în Google Maps</a></div></div>
+</section>`;
 
 /* ---------- blocks regenerated by the admin inside existing pages ---------- */
 export const MARK = {
@@ -278,7 +283,7 @@ const articleSchema = (a, faq) => {
       inLanguage: 'ro-RO',
       ...(a.date ? { datePublished: a.date } : {}),
       ...(a.thumbnail ? { image: SITE.url + a.thumbnail } : {}),
-      author: { '@type': 'Person', name: 'Adrian Bălan', jobTitle: 'Psiholog clinician', url: `${SITE.url}/despre` },
+      author: { '@type': 'Person', name: 'Adrian Bălan', jobTitle: SITE.role, url: `${SITE.url}/despre` },
       publisher: { '@type': 'Person', name: 'Adrian Bălan', url: SITE.url },
     },
   ];
@@ -348,7 +353,7 @@ export function homePage() {
 <div class="hero-copy">
 <p class="hero-sub" aria-hidden="true">Psihologie clinică explicată pe înțelesul tău.</p>
 <p class="hero-lead">Evaluări clinice riguroase și ghidaj psihoterapeutic specializat pentru parcursul tău personal sau de cuplu. Fără jargon inutil, doar pași clari spre binele tău.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="${BOOK}">${icon('calendar')} Programează o ședință</a><a class="btn btn-ghost" href="/servicii">Cum te pot ajuta</a></div>
+<div class="hero-actions"><a class="btn btn-primary" href="${CONTACT}">${icon('message')} Contactează-mă</a><a class="btn btn-ghost" href="/servicii">Cum te pot ajuta</a></div>
 <ul class="topics-line" aria-label="Teme frecvente">${TOPICS.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
 </div>
 </div>
@@ -402,10 +407,10 @@ export function aboutPage() {
 <div class="about-photo"><div class="arch">${cdnImg('/assets/img/adrian-balan.jpg', { sizes: '(max-width: 860px) 280px, 420px', alt: 'Adrian Bălan', eager: true, attrs: ' width="880" height="890"' })}</div><ul class="tags about-tags"><li>CBT și psihoterapii experiențiale</li><li>Adolescenți și adulți</li><li>Abordare integrativă</li></ul></div>
 <div class="about-intro">
 <h1>Despre mine</h1>
-<p class="lead">Mă numesc Adrian Bălan și sunt psiholog clinician, dedicat înțelegerii profunde a oamenilor și a modului în care aceștia se raportează la sine, la ceilalți și la lume.</p>
+<p class="lead">Mă numesc Adrian Bălan și sunt ${esc(SITE.role.toLowerCase())}, dedicat înțelegerii profunde a oamenilor și a modului în care aceștia se raportează la sine, la ceilalți și la lume.</p>
 <figure class="about-quote"><span class="quote-icon">${icon('quote')}</span><blockquote>${esc(QUOTE)}</blockquote></figure>
 <p>Lucrez cu adolescenți și adulți care se confruntă cu depresie, anxietate, traume, sexualitate, relaționare și dificultăți de identitate.</p>
-<div class="hero-actions about-actions"><a class="btn btn-primary" href="${BOOK}">${icon('calendar')} Programează o ședință</a><a class="quiet-link" href="${SITE.whatsapp}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} sau scrie-mi pe WhatsApp</a></div>
+<div class="hero-actions about-actions"><a class="btn btn-primary" href="${CONTACT}">${icon('message')} Contactează-mă</a><a class="quiet-link" href="${waLink()}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} sau scrie-mi pe WhatsApp</a></div>
 </div>
 </div>
 </section>
@@ -440,7 +445,7 @@ export function servicesPage() {
 <div class="services">
 ${SERVICES.map((s) => `<details class="service" id="${s.id}">
 <summary><span class="svc-icon">${icon(s.icon || 'check')}</span><span class="svc-head"><h2>${esc(s.title)}</h2><span class="svc-summary">${esc(s.summary || '')}</span></span><span class="svc-toggle">${icon('chevronDown')}</span></summary>
-<div class="service-body"><div class="svc-left"><p class="intro">${esc(s.intro)}</p><ul class="tags">${s.tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div><div class="svc-right"><ul class="checklist">${s.items.map(item).join('')}</ul><a class="btn btn-primary svc-book" href="/contact?tema=${encodeURIComponent(s.title)}#programare">${icon('calendar')} Programează pentru acest serviciu</a></div></div>
+<div class="service-body"><div class="svc-left"><p class="intro">${esc(s.intro)}</p>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div><div class="svc-right"><ul class="checklist">${s.items.map(item).join('')}</ul><a class="btn btn-primary svc-book" href="/contact?tema=${encodeURIComponent(s.title)}#programare">${icon('message')} Scrie-mi despre acest serviciu</a></div></div>
 </details>`).join('\n')}
 </div>
 ${ctaBox()}
@@ -453,8 +458,9 @@ export function contactPage() {
   // Google's final embed address (the short /maps?output=embed form answers with a redirect first)
   const mapSrc = `https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s${encodeURIComponent(SITE.mapsQuery).replace(/%20/g, '+')}!6i16`;
   const body = `<h1 class="sr-only">Contact și programări</h1>
-<div class="wrap contact-grid">${bookingForm()}${contactInfo(`<div class="map map-in-card"><iframe src="${mapSrc}" title="Harta: cabinetul de pe strada Aristide Demetriade 1/3, Timișoara" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>`)}</div>`;
-  return layout({ title: 'Contact și programări | Adrian Bălan, psiholog Timișoara', description: 'Programări la 0720 754 920, telefonic, pe WhatsApp sau prin formular. Cabinet pe strada Aristide Demetriade nr. 1/3, Timișoara.', path: '/contact', current: '/contact', body, head: `<link rel="preconnect" href="https://www.google.com">
+<div class="wrap contact-grid">${contactInfo()}<div class="map contact-map"><iframe src="${mapSrc}" title="Harta: cabinetul de pe strada Aristide Demetriade 1/3, Timișoara" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
+<div class="wrap contact-form-wrap">${bookingForm()}</div>`;
+  return layout({ title: 'Contact și programări | Adrian Bălan, psiholog Timișoara', description: 'Contact și programări la 0720 754 920, telefonic, pe WhatsApp sau prin formular. Cabinet pe strada Aristide Demetriade nr. 1/3, Timișoara.', path: '/contact', current: '/contact', body, head: `<link rel="preconnect" href="https://www.google.com">
 <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>` });
 }
@@ -468,7 +474,7 @@ export function privacyPage() {
 <h2>Ce date colectează site-ul</h2>
 <p>Site-ul nu folosește cookie-uri, reclame sau servicii de urmărire ale altor companii și nu are conturi de utilizator.</p>
 <p>Pentru a ști ce articole sunt utile, site-ul numără vizitele în mod anonim: ce pagină a fost deschisă, de pe ce tip de dispozitiv, de unde a venit vizita (de exemplu Google) și câteva clickuri (de exemplu pe butonul de WhatsApp). Adresa IP nu este salvată. Vizitatorii unici sunt numărați printr-un cod care se schimbă în fiecare zi, așa că nu pot fi recunoscuți de la o zi la alta și nici identificați. Datele sunt păstrate cel mult 13 luni.</p>
-<p>Formularul de programare nu trimite nimic pe un server: ce completezi este pus într-un mesaj pe care îl trimiți tu, din aplicația WhatsApp. Mesajele de pe WhatsApp sunt criptate end-to-end.</p>
+<p>Formularul de contact nu trimite nimic pe un server: ce completezi este pus într-un mesaj pe care îl trimiți tu, din aplicația WhatsApp. Mesajele de pe WhatsApp sunt criptate end-to-end.</p>
 <h2>Datele pe care mi le trimiți</h2>
 <p>Numele, numărul de telefon și ce îmi scrii prin telefon sau WhatsApp le folosesc doar ca să îți răspund și să stabilim programarea. Nu le vând și nu le transmit altor persoane.</p>
 <h2>Servicii externe</h2>
