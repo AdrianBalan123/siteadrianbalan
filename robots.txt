@@ -1,3 +1,11 @@
 User-agent: *
-Disallow: /admin/
+Disallow: /admin
+Disallow: /api/
+# site-ul vechi (WordPress): adrese care nu mai există
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /wp-content/
+Disallow: /wp-includes/
+Disallow: /wp-json/
+Disallow: /xmlrpc.php
 Sitemap: https://www.balanadrian.ro/sitemap.xml
