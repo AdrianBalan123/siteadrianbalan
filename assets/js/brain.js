@@ -6,7 +6,8 @@
   var canvas = document.querySelector('.hero-brain');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // still: no motion asked for, in the device settings or in the site's accessibility menu (early.js)
+  var still = window.abA11y ? window.abA11y.still() : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var SAGE = '123, 158, 137';
   var ROSE = '221, 165, 165';

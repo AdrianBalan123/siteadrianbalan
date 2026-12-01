@@ -15,6 +15,15 @@
     return p === page || (page === '/' && p === '');
   };
 
+  var EN = document.documentElement.lang === 'en';
+  // no motion: asked for in the device settings or in the accessibility menu (early.js)
+  var still = function () {
+    return window.abA11y ? window.abA11y.still() : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
+  var HOMES = ['/', '/en'];
+  var ABOUTS = ['/despre', '/en/about'];
+  var isAny = function (path, list) { return list.some(function (p) { return isPage(path, p); }); };
+
   // run `fn` only once the calls stop for `ms` (typing, resizing)
   var debounce = function (fn, ms) {
     var t;
@@ -31,7 +40,7 @@
     var setOpen = function (open) {
       header.dataset.open = String(open);
       btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open ? 'Închide meniul' : 'Deschide meniul');
+      btn.setAttribute('aria-label', open ? btn.dataset.closeLabel || 'Închide meniul' : btn.dataset.openLabel || 'Deschide meniul');
       btn.querySelector('.i-open').hidden = open;
       btn.querySelector('.i-close').hidden = !open;
     };
@@ -131,7 +140,7 @@
       page = Number(b.dataset.p);
       apply();
       var top = tools.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      window.scrollTo({ top: top, behavior: still() ? 'auto' : 'smooth' });
     });
     // hide topics that match no article
     chips.forEach(function (b) {
@@ -144,6 +153,8 @@
         apply();
       });
     });
+    var wanted = new URLSearchParams(location.search).get('tema');
+    if (wanted) chips.forEach(function (b) { if (b.dataset.q === wanted && !b.hidden) { topic = wanted; chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); } });
     search.addEventListener('input', debounce(function () {
       page = 1;
       apply();
@@ -163,6 +174,9 @@
     openService();
     window.addEventListener('hashchange', openService);
   }
+
+  var shield = document.querySelector('.map-shield');
+  if (shield) shield.addEventListener('click', function () { shield.remove(); });
 
   // Distribuie articolul: linkurile folosesc adresa reală a paginii, „copiază” pune linkul în clipboard
   document.querySelectorAll('.share').forEach(function (share) {
@@ -208,6 +222,15 @@
         return false;
       });
     }
+    var MSG = EN
+      ? { 'f-nume': 'Please write your name.', 'f-mesaj': 'Please write a few words.' }
+      : { 'f-nume': 'Scrie-ți numele, te rog.', 'f-mesaj': 'Scrie câteva cuvinte, te rog.' };
+    Object.keys(MSG).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('invalid', function () { el.setCustomValidity(el.value.trim() ? '' : MSG[id]); });
+      el.addEventListener('input', function () { el.setCustomValidity(''); });
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var val = function (id) {
@@ -224,11 +247,14 @@
       var cand = zile && interval ? zile + ' (' + interval + ')' : zile || interval.charAt(0).toUpperCase() + interval.slice(1);
 
       // *text* = bold în WhatsApp
-      var lines = ['Bună ziua! 👋', 'Aș dori să programez o ședință.', '', '*Nume:* ' + val('f-nume')];
-      if (val('f-tema')) lines.push('*Temă:* ' + val('f-tema'));
-      if (picked('format').length) lines.push('*Format:* ' + picked('format')[0]);
-      if (cand) lines.push('*Disponibilitate:* ' + cand);
-      lines.push('', '*Mesaj:*', val('f-mesaj'), '', 'Mulțumesc!');
+      var W = EN
+        ? { hi: 'Hello! 👋', intro: 'I am writing from your website.', name: 'Name', topic: 'Topic', format: 'Format', when: 'Availability', msg: 'Message', thanks: 'Thank you!' }
+        : { hi: 'Bună ziua! 👋', intro: 'Vă scriu de pe site.', name: 'Nume', topic: 'Temă', format: 'Format', when: 'Disponibilitate', msg: 'Mesaj', thanks: 'Mulțumesc!' };
+      var lines = [W.hi, W.intro, '', '*' + W.name + ':* ' + val('f-nume')];
+      if (val('f-tema')) lines.push('*' + W.topic + ':* ' + val('f-tema'));
+      if (picked('format').length) lines.push('*' + W.format + ':* ' + picked('format')[0]);
+      if (cand) lines.push('*' + W.when + ':* ' + cand);
+      lines.push('', '*' + W.msg + ':*', val('f-mesaj'), '', W.thanks);
       window.open(form.action + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
   }
@@ -261,12 +287,11 @@
     var nearTop = function () {
       return window.scrollY < heroFull.offsetHeight / 2;
     };
-    var supportsCrossDoc = 'onpagereveal' in window; // cross-document view transitions (Chrome, Edge)
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var supportsCrossDoc = 'onpagereveal' in window; // cross-document view transitions (Chrome, Edge, Safari 18.2+)
     var go = function () {
       if (going) return;
       going = true;
-      if (supportsCrossDoc || reduced) {
+      if (supportsCrossDoc || still()) {
         window.location.href = next;
         return;
       }
@@ -276,7 +301,7 @@
     };
     // mark this navigation so the CSS can use the "scroll up" animation
     window.addEventListener('pageswap', function (e) {
-      if (e.viewTransition && e.activation && isPage(new URL(e.activation.entry.url).pathname, '/despre')) {
+      if (e.viewTransition && e.activation && isAny(new URL(e.activation.entry.url).pathname, ABOUTS)) {
         e.viewTransition.types.add('to-about');
       }
     });
@@ -311,13 +336,12 @@
   // nu: acolo glisarea în jos e a browserului (efectul elastic, reîncărcarea), iar înapoi merge
   // cu gestul obișnuit de „înapoi” sau din meniu.
   (function () {
-    if (!isPage(location.pathname, '/despre')) return;
+    if (!isAny(location.pathname, ABOUTS)) return;
     var ref = '';
     try { ref = document.referrer ? new URL(document.referrer).pathname : ''; } catch (err) {}
-    var cameFromHome = isPage(ref, '/') && document.referrer.indexOf(location.origin) === 0;
+    var cameFromHome = isAny(ref, HOMES) && document.referrer.indexOf(location.origin) === 0;
     if (!cameFromHome) return;
     var supportsCrossDoc = 'onpagereveal' in window;
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var going = false;
     // since when the page has been resting at the very top (0 = not at the top);
     // updated from scroll events, which arrive after the wheel event that caused them
@@ -331,19 +355,19 @@
     };
     var open = function () {
       if (history.length > 1) history.back();
-      else window.location.href = '/';
+      else window.location.href = EN ? '/en' : '/';
     };
     var back = function () {
       if (going) return;
       going = true;
-      if (supportsCrossDoc || reduced) return open();
+      if (supportsCrossDoc || still()) return open();
       document.documentElement.classList.add('leaving-down');
       setTimeout(open, 380);
     };
     window.addEventListener('pageswap', function (e) {
       if (!e.viewTransition || !e.activation) return;
       var to = new URL(e.activation.entry.url).pathname;
-      if (isPage(to, '/')) e.viewTransition.types.add('to-landing');
+      if (isAny(to, HOMES)) e.viewTransition.types.add('to-landing');
     });
     window.addEventListener('pageshow', function () {
       going = false;
@@ -385,7 +409,7 @@
     // Schimbare automată la 7 s; se oprește cât timp mouse-ul/focusul e pe carusel,
     // când tab-ul nu e vizibil, și nu pornește deloc dacă utilizatorul a cerut mișcare redusă.
     var section = stage.closest('.quote-carousel');
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduced = still();
     var timer = null;
     var paused = false;
     var stop = function () {
@@ -549,8 +573,89 @@
   );
   update();
   btn.addEventListener('click', function () {
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var still = window.abA11y ? window.abA11y.still() : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
     btn.blur();
   });
+})();
+
+// Meniul de accesibilitate (butonul din antet): limbă, aspect (luminos / întunecat / ca sistemul),
+// mărimea textului și câteva ajutoare de citire. Setările se aplică imediat (early.js) și se păstrează
+// doar pe dispozitivul vizitatorului.
+(function () {
+  var btn = document.querySelector('.a11y-btn');
+  var panel = document.getElementById('a11y-panel');
+  if (!btn || !panel || !window.abA11y) return;
+  var A = window.abA11y;
+  var sync = function () {
+    var s = A.get();
+    panel.querySelectorAll('.a11y-seg[data-set] button').forEach(function (b) {
+      var key = b.parentNode.dataset.set;
+      var cur = s[key] || (key === 'theme' ? 'light' : '1');
+      b.setAttribute('aria-pressed', String(b.dataset.v === cur));
+    });
+    panel.querySelectorAll('input[data-set]').forEach(function (c) { c.checked = !!s[c.dataset.set]; });
+  };
+  var open = function (on) {
+    panel.hidden = !on;
+    btn.setAttribute('aria-expanded', String(on));
+    if (on) {
+      sync();
+      var first = panel.querySelector('[aria-pressed="true"], button, a, input');
+      if (first) first.focus();
+    }
+  };
+  btn.addEventListener('click', function () { open(panel.hidden); });
+  panel.querySelector('.a11y-close').addEventListener('click', function () { open(false); btn.focus(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) open(false);
+  });
+  panel.addEventListener('click', function (e) {
+    var b = e.target.closest('.a11y-seg[data-set] button');
+    if (!b) return;
+    var key = b.parentNode.dataset.set;
+    A.set(key, b.dataset.v);
+    sync();
+    if (key === 'text') window.dispatchEvent(new Event('resize')); // layouts measured in JS refit
+  });
+  panel.addEventListener('change', function (e) {
+    var c = e.target.closest('input[data-set]');
+    if (!c) return;
+    A.set(c.dataset.set, c.checked);
+    // the brain and the carousel read the motion setting when the page loads
+    if (c.dataset.set === 'motion' && c.checked && document.querySelector('.hero-brain, .quote-stage')) location.reload();
+  });
+  panel.querySelector('.a11y-reset').addEventListener('click', function () {
+    A.reset();
+    sync();
+    window.dispatchEvent(new Event('resize'));
+  });
+})();
+
+// Butoanele rotunde de pe telefon (sună / WhatsApp / înapoi sus) nu stau peste text cât citești:
+// se ascund când derulezi în jos și revin când derulezi în sus, sus de tot sau la capătul paginii.
+// Cât completezi formularul rămân ascunse.
+(function () {
+  var fabs = document.querySelectorAll('.fab, .to-top');
+  if (!fabs.length) return;
+  var lastY = window.scrollY, ticking = false;
+  var hide = function (on) { document.documentElement.classList.toggle('fabs-away', on); };
+  var update = function () {
+    ticking = false;
+    var y = window.scrollY;
+    var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 8;
+    if (document.activeElement && document.activeElement.matches('input, select, textarea')) hide(true);
+    else if (y < 80 || atEnd) hide(false);
+    else if (y > lastY + 4) hide(true);
+    else if (y < lastY - 4) hide(false);
+    lastY = y;
+  };
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  document.addEventListener('focusin', function (e) { if (e.target.matches('input, select, textarea')) hide(true); });
+  document.addEventListener('focusout', function () { setTimeout(update, 50); });
 })();

@@ -38,6 +38,8 @@ Din admin se pot scrie articole noi (cu thumbnail), edita, ascunde sau șterge. 
 | Ce | Unde |
 |---|---|
 | Telefon, adresă, recenzii, servicii, meniu | `assets/js/content.js` |
+| Textele în engleză (paginile principale: /en, /en/about, /en/services, /en/contact, /en/privacy) | `assets/js/content-en.js` |
+| Meniul de accesibilitate (limbă, mod întunecat, mărimea textului, contrast, animații) | `assets/js/template.js` (textele), `assets/js/early.js` și `main.js` (funcționarea), finalul `assets/css/style.css` (aspectul) |
 | Textele și structura paginilor | `assets/js/template.js` |
 | Culori și stiluri | `assets/css/style.css` (variabilele de la început) |
 | Fotografia | `assets/img/adrian-balan.jpg` |
@@ -55,6 +57,7 @@ Admin-ul actualizează singur doar blocul de articole din `articole.html` (într
 
 ```
 index.html, articole.html, despre.html, servicii.html, contact.html, 404.html
+en.html, en/         versiunea în engleză a paginilor principale (articolele rămân în română)
 articole/            câte o pagină HTML pentru fiecare articol
 data/articole.json   lista articolelor (titlu, rezumat, thumbnail, publicat)
 data/continut/       textul fiecărui articol

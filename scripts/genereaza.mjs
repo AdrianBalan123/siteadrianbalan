@@ -29,6 +29,14 @@ writeFileSync(p('confidentialitate.html'), T.privacyPage());
 writeFileSync(p('404.html'), T.notFoundPage());
 writeFileSync(p('sitemap.xml'), T.sitemap(list));
 
+// English version of the main pages (articles stay in Romanian): /en, /en/about, /en/services, /en/contact, /en/privacy
+mkdirSync(p('en'), { recursive: true });
+writeFileSync(p('en.html'), T.homePage('en'));
+writeFileSync(p('en', 'about.html'), T.aboutPage('en'));
+writeFileSync(p('en', 'services.html'), T.servicesPage('en'));
+writeFileSync(p('en', 'contact.html'), T.contactPage('en'));
+writeFileSync(p('en', 'privacy.html'), T.privacyPage('en'));
+
 mkdirSync(p('articole'), { recursive: true });
 const keep = new Set();
 for (const a of T.published(list)) {
@@ -38,4 +46,4 @@ for (const a of T.published(list)) {
 }
 for (const f of readdirSync(p('articole'))) if (!keep.has(f)) rmSync(p('articole', f));
 
-console.log(`Gata: 7 pagini + ${keep.size} articole generate.`);
+console.log(`Gata: 7 pagini + 5 în engleză + ${keep.size} articole generate.`);
