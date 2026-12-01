@@ -3,6 +3,393 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/despre-mine",
+      "destination": "/despre",
+      "permanent": true
+    },
+    {
+      "source": "/relatii-si-identitati-queer-explorarea-diversitatii-si-intelegerea-dinamicii-relationale",
+      "destination": "/articole/relatii-si-identitati-queer-explorarea-diversitatii-si-intelegerea-dinamicii",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/relatii-si-identitati-queer-explorarea-diversitatii-si-intelegerea-dinamicii-relationale",
+      "destination": "/articole/relatii-si-identitati-queer-explorarea-diversitatii-si-intelegerea-dinamicii",
+      "permanent": true
+    },
+    {
+      "source": "/cum-sa-vorbesti-cu-copiii-despre-identitatile-lgbtqia-ghid-pentru-parinti-si-educatori",
+      "destination": "/articole/cum-sa-vorbesti-cu-copiii-despre-identitatile-lgbtqia-ghid-pentru-parinti-si",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/cum-sa-vorbesti-cu-copiii-despre-identitatile-lgbtqia-ghid-pentru-parinti-si-educatori",
+      "destination": "/articole/cum-sa-vorbesti-cu-copiii-despre-identitatile-lgbtqia-ghid-pentru-parinti-si",
+      "permanent": true
+    },
+    {
+      "source": "/cum-sa-gestionezi-relatiile-cu-membrii-familiei-care-nu-accepta-orientarea-sexuala",
+      "destination": "/articole/cum-sa-gestionezi-relatiile-cu-membrii-familiei-care-nu-accepta-orientarea",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/cum-sa-gestionezi-relatiile-cu-membrii-familiei-care-nu-accepta-orientarea-sexuala",
+      "destination": "/articole/cum-sa-gestionezi-relatiile-cu-membrii-familiei-care-nu-accepta-orientarea",
+      "permanent": true
+    },
+    {
+      "source": "/cum-sa-sprijini-pe-cineva-care-a-trecut-printr-o-experienta-traumatica-ghid-pentru-prieteni-si-familie",
+      "destination": "/articole/cum-sa-sprijini-pe-cineva-care-a-trecut-printr-o-experienta-traumatica-ghid",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/cum-sa-sprijini-pe-cineva-care-a-trecut-printr-o-experienta-traumatica-ghid-pentru-prieteni-si-familie",
+      "destination": "/articole/cum-sa-sprijini-pe-cineva-care-a-trecut-printr-o-experienta-traumatica-ghid",
+      "permanent": true
+    },
+    {
+      "source": "/nu-vrei-sa-mori-vrei-sa-nu-mai-doara-daca-citesti-asta-inca-esti-aici-si-asta-conteaza",
+      "destination": "/articole/nu-vrei-sa-mori-vrei-sa-nu-mai-doara-daca-citesti-asta-inca-esti-aici-si-asta",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/nu-vrei-sa-mori-vrei-sa-nu-mai-doara-daca-citesti-asta-inca-esti-aici-si-asta-conteaza",
+      "destination": "/articole/nu-vrei-sa-mori-vrei-sa-nu-mai-doara-daca-citesti-asta-inca-esti-aici-si-asta",
+      "permanent": true
+    },
+    {
+      "source": "/magia-lucrurilor-banale-cum-rutina-hraneste-iubirea-si-cum-micile-obiceiuri-construiesc-intimitatea",
+      "destination": "/articole/magia-lucrurilor-banale-cum-rutina-hraneste-iubirea-si-cum-micile-obiceiuri",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/magia-lucrurilor-banale-cum-rutina-hraneste-iubirea-si-cum-micile-obiceiuri-construiesc-intimitatea",
+      "destination": "/articole/magia-lucrurilor-banale-cum-rutina-hraneste-iubirea-si-cum-micile-obiceiuri",
+      "permanent": true
+    },
+    {
+      "source": "/tulburarea-obsesiv-compulsiva-ce-spune-stiinta-despre-gandurile-intruzive-si-compulsii",
+      "destination": "/articole/tulburarea-obsesivcompulsiva-ce-spune-stiinta-despre-gandurile-intruzive-si",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/tulburarea-obsesiv-compulsiva-ce-spune-stiinta-despre-gandurile-intruzive-si-compulsii",
+      "destination": "/articole/tulburarea-obsesivcompulsiva-ce-spune-stiinta-despre-gandurile-intruzive-si",
+      "permanent": true
+    },
+    {
+      "source": "/cum-poate-ajuta-un-psiholog-clinician-comunitatea-lgbtqia",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/cum-poate-ajuta-un-psiholog-clinician-comunitatea-lgbtqia",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/psihologia-placerii-tehnici-pentru-o-relatie-sexuala-mai-profunda-si-armonioasa",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/psihologia-placerii-tehnici-pentru-o-relatie-sexuala-mai-profunda-si-armonioasa",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/disocierea-protectie-psihica-sau-pierdere-de-sine-fenomenologia-unei-rupturi",
+      "destination": "/articole/disocierea-protectie-psihica-sau-pierdere-de-sine-fenomenologia-unei-rupturi",
+      "permanent": true
+    },
+    {
+      "source": "/zgomotul-permanent-si-generatia-ecranelor-cum-tehnologia-ne-fura-linistea-si-ne",
+      "destination": "/articole/zgomotul-permanent-si-generatia-ecranelor-cum-tehnologia-ne-fura-linistea-si-ne",
+      "permanent": true
+    },
+    {
+      "source": "/cand-sexul-devine-spectacol-impactul-pornografiei-asupra-psihicului",
+      "destination": "/articole/cand-sexul-devine-spectacol-impactul-pornografiei-asupra-psihicului",
+      "permanent": true
+    },
+    {
+      "source": "/fantezie-rusine-si-dorinta-o-explorare-psihologica-a-parafiliilor-consensuale-si",
+      "destination": "/articole/fantezie-rusine-si-dorinta-o-explorare-psihologica-a-parafiliilor-consensuale-si",
+      "permanent": true
+    },
+    {
+      "source": "/procesarea-traumatica-a-pierderii-o-privire-asupra-doliului-complicat",
+      "destination": "/articole/procesarea-traumatica-a-pierderii-o-privire-asupra-doliului-complicat",
+      "permanent": true
+    },
+    {
+      "source": "/cand-nu-stii-cine-esti-daca-nu-te-iubeste-cineva",
+      "destination": "/articole/cand-nu-stii-cine-esti-daca-nu-te-iubeste-cineva",
+      "permanent": true
+    },
+    {
+      "source": "/sa-pari-om-costul-psihic-al-camuflajului-autist",
+      "destination": "/articole/sa-pari-om-costul-psihic-al-camuflajului-autist",
+      "permanent": true
+    },
+    {
+      "source": "/control-gelozie-si-paranoia-relationala-mecanismele-care-distorsioneaza-iubirea",
+      "destination": "/articole/control-gelozie-si-paranoia-relationala-mecanismele-care-distorsioneaza-iubirea",
+      "permanent": true
+    },
+    {
+      "source": "/primii-pasi-spre-intimitate-educatie-sexuala-sanatoasa-limite-si-consimtamant",
+      "destination": "/articole/primii-pasi-spre-intimitate-educatie-sexuala-sanatoasa-limite-si-consimtamant",
+      "permanent": true
+    },
+    {
+      "source": "/adolescentii-queer-vulnerabilitate-identitate-si-supravietuire",
+      "destination": "/articole/adolescentii-queer-vulnerabilitate-identitate-si-supravietuire",
+      "permanent": true
+    },
+    {
+      "source": "/de-la-manie-la-depresie-dinamica-neuropsihologica-a-tulburarii-bipolare",
+      "destination": "/articole/de-la-manie-la-depresie-dinamica-neuropsihologica-a-tulburarii-bipolare",
+      "permanent": true
+    },
+    {
+      "source": "/tulburarea-obsesivcompulsiva-ce-spune-stiinta-despre-gandurile-intruzive-si",
+      "destination": "/articole/tulburarea-obsesivcompulsiva-ce-spune-stiinta-despre-gandurile-intruzive-si",
+      "permanent": true
+    },
+    {
+      "source": "/magia-lucrurilor-banale-cum-rutina-hraneste-iubirea-si-cum-micile-obiceiuri",
+      "destination": "/articole/magia-lucrurilor-banale-cum-rutina-hraneste-iubirea-si-cum-micile-obiceiuri",
+      "permanent": true
+    },
+    {
+      "source": "/munca-invizibila-in-viata-cotidiana-intre-roluri-emotii-si-relatii",
+      "destination": "/articole/munca-invizibila-in-viata-cotidiana-intre-roluri-emotii-si-relatii",
+      "permanent": true
+    },
+    {
+      "source": "/atentia-fragmentata-pretul-invizibil-al-vietii-online",
+      "destination": "/articole/atentia-fragmentata-pretul-invizibil-al-vietii-online",
+      "permanent": true
+    },
+    {
+      "source": "/dincolo-de-miza-banilor-costurile-emotionale-ale-jocurilor-de-noroc",
+      "destination": "/articole/dincolo-de-miza-banilor-costurile-emotionale-ale-jocurilor-de-noroc",
+      "permanent": true
+    },
+    {
+      "source": "/patru-labute-si-o-inima-cum-animalele-de-companie-intaresc-familia",
+      "destination": "/articole/patru-labute-si-o-inima-cum-animalele-de-companie-intaresc-familia",
+      "permanent": true
+    },
+    {
+      "source": "/cand-garderoba-devine-brand-rusinea-standardelor-si-marketingul-vietii",
+      "destination": "/articole/cand-garderoba-devine-brand-rusinea-standardelor-si-marketingul-vietii",
+      "permanent": true
+    },
+    {
+      "source": "/copilul-care-nu-poate-sta-in-banca-adhd-in-scoala-care-cere-supunere",
+      "destination": "/articole/copilul-care-nu-poate-sta-in-banca-adhd-in-scoala-care-cere-supunere",
+      "permanent": true
+    },
+    {
+      "source": "/trauma-colectiva-a-tacerii-cum-lipsa-dialogului-public-despre-suferinta",
+      "destination": "/articole/trauma-colectiva-a-tacerii-cum-lipsa-dialogului-public-despre-suferinta",
+      "permanent": true
+    },
+    {
+      "source": "/parinti-perfectionisti-copii-rusinati-mostenirea-exigentei-excesive",
+      "destination": "/articole/parinti-perfectionisti-copii-rusinati-mostenirea-exigentei-excesive",
+      "permanent": true
+    },
+    {
+      "source": "/trauma-educationala-cand-scoala-uita-sa-fie-spatiu-de-siguranta",
+      "destination": "/articole/trauma-educationala-cand-scoala-uita-sa-fie-spatiu-de-siguranta",
+      "permanent": true
+    },
+    {
+      "source": "/sexualitatea-e-limbajul-libertatii-corpului-intalnirea-dintre-vulnerabilitate-si",
+      "destination": "/articole/sexualitatea-e-limbajul-libertatii-corpului-intalnirea-dintre-vulnerabilitate-si",
+      "permanent": true
+    },
+    {
+      "source": "/cand-sufletul-oboseste-merita-odihna-nu-judecata-depresia-nu-defineste-cine-esti",
+      "destination": "/articole/cand-sufletul-oboseste-merita-odihna-nu-judecata-depresia-nu-defineste-cine-esti",
+      "permanent": true
+    },
+    {
+      "source": "/bullyingul-nu-e-vina-ta-cum-recunosti-intelegi-si-raspunzi-la-agresiune",
+      "destination": "/articole/bullyingul-nu-e-vina-ta-cum-recunosti-intelegi-si-raspunzi-la-agresiune",
+      "permanent": true
+    },
+    {
+      "source": "/nu-e-pacat-sa-simti-e-pacat-sa-te-negi-sexualitatea-ta-e-o-rugaciune-fara-vina",
+      "destination": "/articole/nu-e-pacat-sa-simti-e-pacat-sa-te-negi-sexualitatea-ta-e-o-rugaciune-fara-vina",
+      "permanent": true
+    },
+    {
+      "source": "/e-ok-sa-simti-un-ghid-despre-sentimente-pentru-adolescentii-interesati-de",
+      "destination": "/articole/e-ok-sa-simti-un-ghid-despre-sentimente-pentru-adolescentii-interesati-de",
+      "permanent": true
+    },
+    {
+      "source": "/nu-vrei-sa-mori-vrei-sa-nu-mai-doara-daca-citesti-asta-inca-esti-aici-si-asta",
+      "destination": "/articole/nu-vrei-sa-mori-vrei-sa-nu-mai-doara-daca-citesti-asta-inca-esti-aici-si-asta",
+      "permanent": true
+    },
+    {
+      "source": "/nu-sunt-lenes-sunt-epuizat-despre-burnout-rusine-si-nevoia-de-pauza",
+      "destination": "/articole/nu-sunt-lenes-sunt-epuizat-despre-burnout-rusine-si-nevoia-de-pauza",
+      "permanent": true
+    },
+    {
+      "source": "/nu-mai-port-ce-nu-mi-se-potriveste-despre-identitate-si-dezvatare",
+      "destination": "/articole/nu-mai-port-ce-nu-mi-se-potriveste-despre-identitate-si-dezvatare",
+      "permanent": true
+    },
+    {
+      "source": "/generatia-care-rupe-lantul-despre-cum-crestem-altfel",
+      "destination": "/articole/generatia-care-rupe-lantul-despre-cum-crestem-altfel",
+      "permanent": true
+    },
+    {
+      "source": "/nu-trebuie-sa-fii-puternica-trebuie-sa-fii-in-siguranta",
+      "destination": "/articole/nu-trebuie-sa-fii-puternica-trebuie-sa-fii-in-siguranta",
+      "permanent": true
+    },
+    {
+      "source": "/ce-inseamna-sa-fii-barbat-fara-violenta-despre-putere-vulnerabilitate-si",
+      "destination": "/articole/ce-inseamna-sa-fii-barbat-fara-violenta-despre-putere-vulnerabilitate-si",
+      "permanent": true
+    },
+    {
+      "source": "/cand-iubirea-doare-in-tacere-despre-violenta-invizibila-si-curajul-de-a-vorbi",
+      "destination": "/articole/cand-iubirea-doare-in-tacere-despre-violenta-invizibila-si-curajul-de-a-vorbi",
+      "permanent": true
+    },
+    {
+      "source": "/ce-facem-cu-frica-de-esec-intre-perfectionism-si-autenticitate",
+      "destination": "/articole/ce-facem-cu-frica-de-esec-intre-perfectionism-si-autenticitate",
+      "permanent": true
+    },
+    {
+      "source": "/cum-ne-gestionam-emotiile-fara-sa-le-reprimam-ghid-bland-pentru-parinti",
+      "destination": "/articole/cum-ne-gestionam-emotiile-fara-sa-le-reprimam-ghid-bland-pentru-parinti",
+      "permanent": true
+    },
+    {
+      "source": "/cum-sa-gestionezi-relatiile-cu-membrii-familiei-care-nu-accepta-orientarea",
+      "destination": "/articole/cum-sa-gestionezi-relatiile-cu-membrii-familiei-care-nu-accepta-orientarea",
+      "permanent": true
+    },
+    {
+      "source": "/cum-sa-sprijini-pe-cineva-care-a-trecut-printr-o-experienta-traumatica-ghid",
+      "destination": "/articole/cum-sa-sprijini-pe-cineva-care-a-trecut-printr-o-experienta-traumatica-ghid",
+      "permanent": true
+    },
+    {
+      "source": "/relatiile-la-distanta-provocari-si-modalitati-de-a-mentine-conexiunea",
+      "destination": "/articole/relatiile-la-distanta-provocari-si-modalitati-de-a-mentine-conexiunea",
+      "permanent": true
+    },
+    {
+      "source": "/ghid-pentru-adolescenti-explorarea-si-intelegerea-propriei-sexualitati",
+      "destination": "/articole/ghid-pentru-adolescenti-explorarea-si-intelegerea-propriei-sexualitati",
+      "permanent": true
+    },
+    {
+      "source": "/cum-iti-poti-sustine-partenerul-in-lupta-cu-depresia-si-anxietatea",
+      "destination": "/articole/cum-iti-poti-sustine-partenerul-in-lupta-cu-depresia-si-anxietatea",
+      "permanent": true
+    },
+    {
+      "source": "/gestionarea-geloziei-in-relatiile-cu-parteneri-bisexuali-strategii-de-succes",
+      "destination": "/articole/gestionarea-geloziei-in-relatiile-cu-parteneri-bisexuali-strategii-de-succes",
+      "permanent": true
+    },
+    {
+      "source": "/reconectarea-dupa-tradare-cum-sa-reinnoiesti-intimitatea-emotionala",
+      "destination": "/articole/reconectarea-dupa-tradare-cum-sa-reinnoiesti-intimitatea-emotionala",
+      "permanent": true
+    },
+    {
+      "source": "/cum-sa-vorbesti-cu-copiii-despre-identitatile-lgbtqia-ghid-pentru-parinti-si",
+      "destination": "/articole/cum-sa-vorbesti-cu-copiii-despre-identitatile-lgbtqia-ghid-pentru-parinti-si",
+      "permanent": true
+    },
+    {
+      "source": "/dependenta-de-substante-si-legatura-sa-cu-traumele-din-copilarie",
+      "destination": "/articole/dependenta-de-substante-si-legatura-sa-cu-traumele-din-copilarie",
+      "permanent": true
+    },
+    {
+      "source": "/abuzul-si-trauma-generationala-cum-sa-intrerupi-ciclul-violentei",
+      "destination": "/articole/abuzul-si-trauma-generationala-cum-sa-intrerupi-ciclul-violentei",
+      "permanent": true
+    },
+    {
+      "source": "/relatii-si-identitati-queer-explorarea-diversitatii-si-intelegerea-dinamicii",
+      "destination": "/articole/relatii-si-identitati-queer-explorarea-diversitatii-si-intelegerea-dinamicii",
+      "permanent": true
+    },
+    {
+      "source": "/impactul-adhd-asupra-vietii-sexuale-si-relatiilor-intime",
+      "destination": "/articole/impactul-adhd-asupra-vietii-sexuale-si-relatiilor-intime",
+      "permanent": true
+    },
+    {
+      "source": "/cum-e-sa-traiesti-cu-adhd-in-romania",
+      "destination": "/articole/cum-e-sa-traiesti-cu-adhd-in-romania",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/:slug",
+      "destination": "/articole/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/:y(\\d{4})",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:path*",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/author/:path*",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/page/:path*",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/articole",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed",
+      "destination": "/articole",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/fonts/(.*)",
