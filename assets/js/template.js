@@ -232,7 +232,8 @@ const a11yPanel = (lang, alt) => {
 
 // `alt`: the same page in the other language ({ ro, en }), for hreflang and the language switch.
 // `fabs`: the floating call / WhatsApp buttons (off on Contact, which starts with those two buttons).
-export function layout({ title, description, path = '/', current = '', ogImage = '/assets/img/adrian-balan.jpg', body, type = 'website', head = '', footer = true, lang = 'ro', alt = null, fabs = true }) {
+// `noindex`: pages that must stay out of Google (the 404 page): a robots noindex instead of a canonical.
+export function layout({ title, description, path = '/', current = '', ogImage = '/assets/img/adrian-balan.jpg', body, type = 'website', head = '', footer = true, lang = 'ro', alt = null, fabs = true, noindex = false }) {
   const t = ui(lang);
   const nav = t.nav.map((n) => `<a href="${n.href}"${n.lang && n.lang !== lang ? ` hreflang="${n.lang}"` : ''}${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('');
   const hreflang = alt ? `
@@ -246,7 +247,7 @@ export function layout({ title, description, path = '/', current = '', ogImage =
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(SITE.url + path)}">${hreflang}
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(SITE.url + path)}">`}${hreflang}
 <meta property="og:type" content="${type}">
 <meta property="og:locale" content="${t.ogLocale}">
 <meta property="og:site_name" content="${esc(t.siteName)}">
@@ -673,6 +674,7 @@ export function notFoundPage() {
     title: 'Pagina nu există | Adrian Bălan, psiholog Timișoara',
     description: 'Pagina căutată nu există.',
     path: '/404',
+    noindex: true,
     body: '<div class="wrap page-head"><h1>Pagina nu există</h1><p>Linkul poate fi greșit sau articolul a fost mutat. Poți merge la <a class="text-link" href="/articole">articole</a> sau la <a class="text-link" href="/">pagina principală</a>.</p><p lang="en">This page does not exist. Go to the <a class="text-link" href="/en">English home page</a>.</p></div>',
   });
 }
