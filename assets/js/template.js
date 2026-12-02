@@ -323,7 +323,7 @@ export const bookingForm = (lang = 'ro') => {
 </form>`;
 };
 
-// Contact: first the direct ways to reach the cabinet (phone, WhatsApp, address), then the map
+// Contact: the direct ways to reach the cabinet (phone, WhatsApp, address); the framed map goes under it, the form beside them
 const contactInfo = (lang = 'ro') => {
   const t = ui(lang);
   return `<section class="contact-card contact-direct" aria-labelledby="contact-t">
@@ -622,8 +622,8 @@ export function contactPage(lang = 'ro') {
   // touch screens: a light cover over the map, so a finger scrolling the page doesn't get caught by it;
   // one tap removes it (main.js)
   const body = `<h1 class="sr-only">${en ? CONTACT_EN.h1 : 'Contact și programări'}</h1>
-<div class="wrap contact-grid">${contactInfo(lang)}<div class="map contact-map"><iframe src="${mapSrc}" title="${esc(mapTitle)}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><button type="button" class="map-shield">${icon('map')} ${esc(ui(lang).mapShield)}</button></div></div>
-<div class="wrap contact-form-wrap">${bookingForm(lang)}</div>`;
+<div class="wrap contact-grid"><div class="contact-side">${contactInfo(lang)}<div class="map contact-map"><iframe src="${mapSrc}" title="${esc(mapTitle)}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><button type="button" class="map-shield">${icon('map')} ${esc(ui(lang).mapShield)}</button></div></div>
+${bookingForm(lang)}</div>`;
   const head = `<link rel="preconnect" href="https://www.google.com">
 <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>`;

@@ -2560,12 +2560,17 @@ main:has(.services) .page-head p {
   }
 }
 
-/* Contact page order: phone, WhatsApp and address, then the map, then the form */
+/* Contact page: on the left phone, WhatsApp and address, with the map framed under them;
+   on the right the form. The map stretches so both columns end on the same line.
+   Narrow screens: contact, map, form, one under the other. */
 .contact-grid {
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
 }
-.contact-direct {
-  justify-content: center;
+.contact-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
 }
 .contact-direct h2.label {
   margin: 0;
@@ -2594,24 +2599,30 @@ main:has(.services) .page-head p {
   margin-top: 4px;
   font-size: 14.5px;
 }
-.contact-map,
+/* the map sits in a white frame, like the cards next to it */
+.contact-map {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  padding: 8px;
+  background: var(--card);
+}
 .contact-map iframe {
-  min-height: 340px;
-}
-.contact-form-wrap {
-  margin-top: 24px;
-}
-.contact-form-wrap .booking-form {
-  max-width: 780px;
-  margin-inline: auto;
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  border-radius: 10px;
+  background: var(--sage-soft);
 }
 @media (max-width: 860px) {
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .contact-map,
-  .contact-map iframe {
-    min-height: 280px;
+  .contact-map {
+    flex: none;
+    height: 300px;
+    min-height: 0;
   }
 }
 
