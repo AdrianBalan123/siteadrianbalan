@@ -1,6 +1,6 @@
 // Prima pagină:
 // 1) firul din fundal: încurcat în dreptul cuvântului „simptom”, liniștit după „soluție”.
-//    Când se deschide fereastra, liniștea înaintează spre stânga; mouse-ul descurcă firele pe unde trece;
+//    Când se deschide linia dintre ele, liniștea înaintează spre stânga; mouse-ul descurcă firele pe unde trece;
 // 2) citatul lui Adrian se umple cuvânt cu cuvânt, pe măsură ce derulezi.
 // Cu animațiile oprite: firul e un desen fix, iar citatul e plin de la început.
 (function () {
@@ -29,6 +29,8 @@
       });
     }
 
+    var core = document.querySelector('.core');
+    var hole = { x: 0, y: 0, r: 0 };
     var paint = function () {
       var css = getComputedStyle(canvas);
       colors = [css.getPropertyValue('--thread-from').trim(), css.getPropertyValue('--thread-to').trim()];
@@ -41,6 +43,9 @@
       canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // phones and upright tablets (same condition as in home.css): the words are stacked, so the thread runs from top to bottom
+      // the threads fade out as they reach the brain, so the two drawings never tangle
+      var c = canvas.getBoundingClientRect(), k = core.getBoundingClientRect(), z = c.width / W || 1;
+      hole = { x: (k.left + k.width / 2 - c.left) / z, y: (k.top + k.height / 2 - c.top) / z, r: Math.min(k.width, k.height * 1.2) / z / 2 };
       tall = window.matchMedia('(max-width: 760px), (max-width: 900px) and (orientation: portrait)').matches;
     };
     var smooth = function (x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); };
@@ -87,6 +92,13 @@
         }
         ctx.stroke();
       }
+      var h = ctx.createRadialGradient(hole.x, hole.y, hole.r * 0.55, hole.x, hole.y, hole.r);
+      h.addColorStop(0, 'rgba(0, 0, 0, ' + 0.94 * open + ')');
+      h.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = h;
+      ctx.fillRect(hole.x - hole.r, hole.y - hole.r, hole.r * 2, hole.r * 2);
+      ctx.globalCompositeOperation = 'source-over';
     };
     var loop = function (now) {
       raf = requestAnimationFrame(loop);

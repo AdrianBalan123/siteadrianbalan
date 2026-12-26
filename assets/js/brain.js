@@ -1,4 +1,4 @@
-// Creier 3D interactiv pe prima pagină, pe panoul închis cu temele: ~900 de puncte pe suprafața unui creier
+// Creier 3D interactiv pe prima pagină, între „simptom” și „soluție”: ~900 de puncte pe suprafața unui creier
 // (două emisfere, lob temporal, cerebel, trunchi cerebral), legate de vecinii lor.
 // Lupă sub mouse, impulsuri care circulă pe legături, click = rafală de impulsuri,
 // tragere = rotire. Static dacă vizitatorul a cerut mișcare redusă.
@@ -9,9 +9,15 @@
   // still: no motion asked for, in the device settings or in the site's accessibility menu (early.js)
   var still = window.abA11y ? window.abA11y.still() : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var SAGE = '142, 208, 205';
-  var ROSE = '240, 188, 174';
-  var ROSE_DEEP = '255, 176, 156';
+  // the colours come from the stylesheet (home.css), so they follow the light / dark setting
+  var SAGE, ROSE, ROSE_DEEP;
+  var paint = function () {
+    var css = getComputedStyle(canvas);
+    SAGE = css.getPropertyValue('--brain').trim();
+    ROSE = css.getPropertyValue('--brain-rose').trim();
+    ROSE_DEEP = css.getPropertyValue('--brain-hot').trim();
+  };
+  paint();
 
   // ---------- shape ----------
   // x: left/right, y: up/down, z: front(+)/back(-)
@@ -245,6 +251,7 @@
 
   size();
   start();
+  new MutationObserver(function () { paint(); if (still) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-dark', 'data-contrast'] });
   // resize once the window has settled, not on every frame of the drag
   var resizeTimer;
   window.addEventListener('resize', function () {
@@ -297,13 +304,6 @@
       if (d < bd) { bd = d; best = i; }
     });
     for (var b = 0; b < 8; b++) fire(best, 5 + Math.floor(rand() * 4));
-  });
-
-  // a theme under the mouse (or the keyboard focus) sends impulses through the brain
-  document.querySelectorAll('.themes a').forEach(function (a) {
-    var spark = function () { for (var b = 0; b < 10; b++) fire(Math.floor(rand() * nodes.length), 4); };
-    a.addEventListener('mouseenter', spark);
-    a.addEventListener('focus', spark);
   });
 
   // drag to turn it, with a mouse or a finger, right away

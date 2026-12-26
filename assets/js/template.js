@@ -261,7 +261,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(SITE.url + ogImage)}">
-<meta name="theme-color" content="#F3F7F7">
+<meta name="theme-color" content="#FBF9F5">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -488,8 +488,8 @@ const fillWords = (text) => {
   return `<p class="belief-text" style="--n:${words.length}">${words.map((w, i) => `<span style="--i:${i}">${esc(w)}</span>`).join(' ')}</p>`;
 };
 
-// Prima pagină: „simptom” | fereastra cu Adrian | „soluție”, peste firul care se descurcă (home.js),
-// apoi convingerea lui, temele cu creierul, serviciile, recenziile, ultimele articole și contactul.
+// Prima pagină: „simptom” | creierul 3D (brain.js) | „soluție”, peste firul care se descurcă (home.js),
+// apoi Adrian și convingerea lui, temele, serviciile, recenziile, ultimele articole și contactul.
 export function homePage(list = [], lang = 'ro') {
   const en = lang === 'en';
   const H = en ? HOME_EN : HOME_RO;
@@ -504,10 +504,10 @@ export function homePage(list = [], lang = 'ro') {
   const body = `<section class="opening">
 <canvas class="thread" aria-hidden="true"></canvas>
 <h1 class="sr-only">${esc(H.h1)}</h1>
-<div class="stage">
-<span class="stage-word stage-from" aria-hidden="true"><small>${esc(H.from)}</small>${esc(H.symptom)}</span>
-<div class="window">${cdnImg('/assets/img/adrian-balan.jpg', { sizes: '(max-width: 760px) 92vw, 34vw', alt: X.photo, eager: true, attrs: ' width="880" height="890"' })}</div>
-<span class="stage-word stage-to" aria-hidden="true"><small>${esc(H.to)}</small>${esc(H.solution)}</span>
+<div class="stage" aria-hidden="true">
+<span class="stage-word stage-from"><small>${esc(H.from)}</small>${esc(H.symptom)}</span>
+<div class="core"><canvas class="brain"></canvas></div>
+<span class="stage-word stage-to"><small>${esc(H.to)}</small><b>${esc(H.solution)}</b></span>
 </div>
 <div class="opening-foot">
 <div class="opening-text"><p class="opening-sub" aria-hidden="true">${esc(H.sub)}</p><p>${esc(H.lead)}</p></div>
@@ -516,12 +516,12 @@ export function homePage(list = [], lang = 'ro') {
 </div>
 </section>
 <section class="belief" aria-label="${esc(en ? ABOUT_EN.h1 : 'Despre mine')}">
-<div class="wrap">${fillWords(en ? ABOUT_EN.quote : QUOTE)}
-<a class="go" href="${PAGES.about[lang]}">${esc(H.more)} <span class="go-pill">${icon('arrow')}</span></a></div>
+<div class="wrap belief-grid"><div class="belief-photo">${cdnImg('/assets/img/adrian-balan.jpg', { sizes: '(max-width: 860px) 210px, 330px', alt: X.photo, attrs: ' width="880" height="890"' })}</div>
+<div>${fillWords(en ? ABOUT_EN.quote : QUOTE)}
+<a class="go" href="${PAGES.about[lang]}">${esc(H.more)} <span class="go-pill">${icon('arrow')}</span></a></div></div>
 </section>
 <section class="mind" aria-labelledby="teme">
-<div class="mind-text"><h2 id="teme">${esc(X.topics)}</h2><p>${esc(X.topicsHint)}</p><ul class="themes">${topics}</ul></div>
-<canvas class="brain" aria-hidden="true"></canvas>
+<h2 id="teme">${esc(X.topics)}</h2><p>${esc(X.topicsHint)}</p><ul class="themes">${topics}</ul>
 </section>
 <section class="section help" aria-labelledby="ajutor">
 <div class="wrap help-grid">

@@ -1,5 +1,5 @@
 /* Prima pagină. Culorile, butoanele, antetul, recenziile și caseta de final sunt în style.css.
-   Forma care se repetă: capsula. Fereastra cu Adrian, săgețile rândurilor, butoanele. */
+   Forma care se repetă: capsula (poza lui Adrian, săgețile rândurilor, butoanele). */
 
 /* "bigger text" zooms the page (style.css); the opening line already fills the screen, so it stays as it is */
 html[data-text='2'] {
@@ -9,21 +9,33 @@ html[data-text='3'] {
   --zoom: 1.25;
 }
 
-/* ---------- opening: simptom | window | soluție ---------- */
+/* ---------- opening: simptom | the brain | soluție ---------- */
 .opening {
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
   min-height: calc((100vh - 72px) / var(--zoom, 1));
   min-height: calc((100svh - 72px) / var(--zoom, 1));
-  /* one unit for the whole line: words, window and gaps are sized from it */
-  --fs: calc(min(7.7vw, 19svh, 168px) / var(--zoom, 1));
-  --win: 3.5em;
-  --gap: 0.15em;
+  /* one unit for the whole line: words and brain are sized from it */
+  --fs: calc(min(6.8vw, 12.4svh, 148px) / var(--zoom, 1));
+}
+/* the soft colours of the first screen: rose behind the brain, a breath of sage in the corners */
+.opening::before {
+  content: '';
+  position: absolute;
+  inset: -72px 0 0;
+  pointer-events: none;
+  background:
+    radial-gradient(26% 40% at 50% 46%, rgba(221, 165, 165, 0.34) 0%, rgba(246, 230, 228, 0.4) 50%, transparent 100%),
+    radial-gradient(34% 46% at 0% 0%, rgba(123, 158, 137, 0.24) 0%, transparent 100%),
+    radial-gradient(30% 42% at 100% 0%, rgba(123, 158, 137, 0.2) 0%, transparent 100%);
+}
+html[data-dark] .opening::before {
+  background: radial-gradient(26% 40% at 50% 46%, rgba(217, 156, 156, 0.15) 0%, transparent 100%);
 }
 .thread {
-  --thread-from: rgba(196, 106, 86, 0.5);
-  --thread-to: rgba(31, 107, 114, 0.38);
+  --thread-from: rgba(201, 125, 125, 0.55);
+  --thread-to: rgba(95, 129, 112, 0.5);
   position: absolute;
   inset: -72px 0 0;
   width: 100%;
@@ -34,15 +46,14 @@ html[data-text='3'] {
   mask-image: linear-gradient(transparent 40px, #000 150px, #000 58%, transparent 84%);
 }
 html[data-dark] .thread {
-  --thread-from: rgba(227, 169, 157, 0.42);
-  --thread-to: rgba(143, 208, 208, 0.34);
+  --thread-from: rgba(217, 156, 156, 0.42);
+  --thread-to: rgba(169, 205, 183, 0.36);
 }
 .stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--gap);
   font-size: var(--fs);
   line-height: 1;
 }
@@ -52,7 +63,7 @@ html[data-dark] .thread {
   letter-spacing: -0.055em;
   white-space: nowrap;
 }
-/* the small connecting words hang above the big ones, so the big ones stay level with the window */
+/* the small connecting words hang above the big ones, so the big ones stay level with the brain */
 .stage-word small {
   position: absolute;
   left: 0.12em;
@@ -63,24 +74,71 @@ html[data-dark] .thread {
   line-height: 1;
   color: var(--muted);
 }
-.stage-to {
-  color: var(--sage-deep);
+.stage-to b {
+  font-weight: inherit;
+  color: var(--sage-deep); /* fallback where text gradients are not supported */
 }
-.window {
+/* "soluție." in the palette's gradient: deep sage, sage, deep rose, drifting slowly */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .stage-to b {
+    padding: 0.12em 0.06em 0.22em 0; /* room for the comma under the ț and the last letter's edge */
+    margin: -0.12em -0.06em -0.22em 0;
+    background: linear-gradient(100deg, #5f8170 0%, var(--sage-pure) 35%, #b9757a 72%, #5f8170 100%) 0 50% / 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  html[data-dark] .stage-to b {
+    background-image: linear-gradient(100deg, #a9cdb7 0%, #8fb59f 35%, #d99c9c 72%, #a9cdb7 100%);
+  }
+  html[data-contrast] .stage-to b {
+    background: none;
+    color: var(--sage-deep);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage-to b {
+    animation: solution-drift 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes solution-drift {
+  to { background-position: 100% 50%; }
+}
+/* the drawing leaves air around it inside the canvas, so the box reaches a little under the words */
+.core {
   flex: none;
   position: relative;
-  width: var(--win);
-  height: 2.25em;
-  border-radius: 99em;
-  overflow: hidden;
-  background: #5e979f; /* the wall in the photo, until it loads */
+  width: 6.4em;
+  height: 5.3em;
+  margin-inline: -0.42em;
 }
-.window img {
+.brain {
+  --brain: 95, 129, 112;
+  --brain-rose: 214, 146, 146;
+  --brain-hot: 190, 104, 104;
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 12%;
-  font-size: 16px; /* the description, if the photo cannot load */
+  /* touch: a sideways drag turns the brain; an up/down swipe still scrolls the page */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+html[data-dark] .brain {
+  --brain: 150, 190, 167;
+  --brain-rose: 226, 170, 170;
+  --brain-hot: 240, 170, 165;
+}
+@media (pointer: fine) {
+  .brain {
+    cursor: grab;
+  }
+  .brain.is-dragging {
+    cursor: grabbing;
+  }
 }
 .opening-foot {
   position: relative;
@@ -112,18 +170,23 @@ html[data-dark] .thread {
   gap: 10px;
 }
 
-/* the intro: a hairline between the two words opens into the window and pushes them apart.
+/* the intro: a hairline between the two words opens, the brain appears through it and pushes them apart.
    Only transforms and clip-path move, so nothing on the page shifts. */
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.no-intro) .window {
-    animation: window-open 1.9s 0.15s both;
+  html:not(.no-intro) .brain {
+    animation: core-open 1.9s 0.15s both;
   }
-  html:not(.no-intro) .window::after {
+  html:not(.no-intro) .core::after {
     content: '';
     position: absolute;
-    inset: 0;
-    background: var(--sage-deep);
-    animation: line-fade 0.6s 0.45s ease both;
+    top: 26%;
+    bottom: 26%;
+    left: calc(50% - 1px);
+    width: 2px;
+    border-radius: 2px;
+    background: var(--sage-pure);
+    pointer-events: none;
+    animation: hairline 1.05s 0.15s ease-out both;
   }
   html:not(.no-intro) .stage-from {
     --away: 1;
@@ -141,34 +204,43 @@ html[data-dark] .thread {
     animation: fade-up 0.8s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
-/* the visible part of the window is --win minus twice the side inset; the words sit half of that inset closer */
-@keyframes window-open {
-  0% { clip-path: inset(50% 1.735em round 99em); animation-timing-function: ease-out; }
-  14% { clip-path: inset(0 1.735em round 99em); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
-  30% { clip-path: inset(0 1.67em round 99em); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
-  58% { clip-path: inset(0 0.625em round 99em); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
-  100% { clip-path: inset(0 0 round 99em); }
+@keyframes core-open {
+  0%, 14% { clip-path: inset(24% 3.19em round 9em); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+  30% { clip-path: inset(24% 3.08em round 9em); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  58% { clip-path: inset(14% 1.95em round 9em); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  96% { clip-path: inset(-0.6em 0.42em round 2.6em); } /* the window stops where the words stop */
+  100% { clip-path: inset(-1.5em round 2.6em); }
 }
 @keyframes word-apart {
-  0%, 14% { transform: translateX(calc(var(--away) * 1.735em)); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
-  30% { transform: translateX(calc(var(--away) * 1.67em)); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
-  58% { transform: translateX(calc(var(--away) * 0.625em)); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
-  100% { transform: none; }
+  0%, 14% { transform: translateX(calc(var(--away) * 2.6em)); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+  30% { transform: translateX(calc(var(--away) * 2.5em)); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  58% { transform: translateX(calc(var(--away) * 1.42em)); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  96%, 100% { transform: none; }
 }
-@keyframes line-fade {
-  to { opacity: 0; }
+@keyframes hairline {
+  0% { transform: scaleY(0); }
+  35%, 55% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
 }
 @keyframes rule-in {
   from { transform: scaleX(0); }
 }
 
-/* phones and upright tablets: the words stacked, the window as wide as the screen between them */
+/* phones and upright tablets: the words stacked, the brain between them */
 @media (max-width: 760px), (max-width: 900px) and (orientation: portrait) {
   .opening {
     --fs: calc(min(20.5vw, 13.5svh) / var(--zoom, 1));
-    --win: 100%;
     min-height: 0;
     padding-inline: var(--gutter);
+  }
+  .opening::before {
+    background:
+      radial-gradient(75% 30% at 50% 38%, rgba(221, 165, 165, 0.32) 0%, rgba(246, 230, 228, 0.4) 50%, transparent 100%),
+      radial-gradient(60% 26% at 0% 0%, rgba(123, 158, 137, 0.24) 0%, transparent 100%),
+      radial-gradient(55% 24% at 100% 0%, rgba(123, 158, 137, 0.2) 0%, transparent 100%);
+  }
+  html[data-dark] .opening::before {
+    background: radial-gradient(75% 30% at 50% 38%, rgba(217, 156, 156, 0.15) 0%, transparent 100%);
   }
   .thread {
     -webkit-mask-image: linear-gradient(transparent 60px, #000 130px, #000 52%, transparent 68%);
@@ -177,8 +249,7 @@ html[data-dark] .thread {
   .stage {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.16em;
-    padding-top: clamp(28px, 6svh, 60px);
+    padding-top: clamp(16px, 3.4svh, 44px);
   }
   .stage-word small {
     position: static;
@@ -193,8 +264,19 @@ html[data-dark] .thread {
     display: inline;
     margin: 0 0.35em 0 0;
   }
-  .window {
-    height: min(52vw, 29svh);
+  .core {
+    width: 100%;
+    height: min(74vw, 34svh);
+    margin: -0.1em 0 -0.2em;
+  }
+  html:not(.no-intro) .core::after {
+    top: calc(50% - 1px);
+    bottom: auto;
+    left: 14%;
+    right: 14%;
+    width: auto;
+    height: 2px;
+    animation-name: hairline-flat;
   }
   .opening-foot {
     grid-template-columns: 1fr;
@@ -212,18 +294,23 @@ html[data-dark] .thread {
     justify-content: center;
     padding-inline: 12px;
   }
-  @keyframes window-open {
-    0% { clip-path: inset(calc(50% - 1px) 50% round 99em); animation-timing-function: ease-out; }
-    14% { clip-path: inset(calc(50% - 1px) 0 round 99em); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
-    30% { clip-path: inset(44% 0 round 99em); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
-    58% { clip-path: inset(20% 0 round 99em); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
-    100% { clip-path: inset(0 0 round 99em); }
+  @keyframes core-open {
+    0%, 14% { clip-path: inset(49.5% 14% round 9em); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+    30% { clip-path: inset(44% 13% round 9em); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+    58% { clip-path: inset(22% 8% round 9em); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+    96% { clip-path: inset(0% -1em round 2.6em); }
+    100% { clip-path: inset(-1em round 2.6em); }
   }
   @keyframes word-apart {
-    0%, 14% { transform: translateY(calc(var(--away) * min(25vw, 13.5svh))); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
-    30% { transform: translateY(calc(var(--away) * min(23vw, 12.6svh))); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
-    58% { transform: translateY(calc(var(--away) * min(10.4vw, 5.8svh))); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
-    100% { transform: none; }
+    0%, 14% { transform: translateY(calc(var(--away) * min(33vw, 15.5svh))); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+    30% { transform: translateY(calc(var(--away) * min(30vw, 14svh))); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+    58% { transform: translateY(calc(var(--away) * min(14vw, 6.8svh))); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+    96%, 100% { transform: none; }
+  }
+  @keyframes hairline-flat {
+    0% { transform: scaleX(0); }
+    35%, 55% { transform: none; opacity: 1; }
+    100% { transform: none; opacity: 0; }
   }
 }
 @media (max-width: 380px) {
@@ -232,7 +319,7 @@ html[data-dark] .thread {
   }
 }
 
-/* ---------- a round-ended arrow that stretches on hover, like the window opening ---------- */
+/* ---------- a round-ended arrow that stretches on hover ---------- */
 .go-pill {
   flex: none;
   display: inline-grid;
@@ -263,7 +350,34 @@ a:focus-visible > .go-pill {
   text-decoration: none;
 }
 
-/* ---------- the belief: words fill in as you scroll ---------- */
+/* ---------- the belief: Adrian and his words, which fill in as you scroll ---------- */
+.belief-grid {
+  display: grid;
+  grid-template-columns: clamp(200px, 23vw, 330px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 96px);
+}
+.belief-photo {
+  aspect-ratio: 4 / 5.6;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #5e979f; /* the wall in the photo, until it loads */
+}
+.belief-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  font-size: 16px;
+}
+@media (max-width: 860px) {
+  .belief-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .belief-photo {
+    width: min(210px, 56vw);
+  }
+}
 .belief {
   padding-block: clamp(96px, 15vw, 210px) clamp(80px, 11vw, 160px);
 }
@@ -271,7 +385,7 @@ a:focus-visible > .go-pill {
   --p: 1;
   max-width: 21em;
   margin-bottom: clamp(32px, 4vw, 56px);
-  font-size: clamp(28px, 4.3vw, 62px);
+  font-size: clamp(27px, 3.5vw, 52px);
   font-weight: 500;
   line-height: 1.16;
   letter-spacing: -0.035em;
@@ -284,12 +398,8 @@ html[data-contrast] .belief-text span {
   opacity: 1;
 }
 
-/* ---------- the themes and the brain, on the dark panel ---------- */
+/* ---------- the themes, large, on the dark panel ---------- */
 .mind {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: 24px;
   margin-inline: clamp(10px, 1.6vw, 24px);
   padding: clamp(40px, 6vw, 96px) clamp(24px, 5vw, 80px);
   border-radius: var(--r-lg);
@@ -301,19 +411,24 @@ html[data-contrast] .belief-text span {
   font-weight: 500;
   letter-spacing: -0.015em;
 }
-.mind-text > p {
+.mind > p {
   margin-top: 2px;
   color: var(--night-muted);
   font-size: 16px;
 }
 .themes {
+  columns: 2;
+  column-gap: clamp(24px, 5vw, 80px);
   list-style: none;
   margin: clamp(24px, 3vw, 44px) 0 0;
   padding: 0;
-  font-size: clamp(32px, 4.5vw, 64px);
+  font-size: clamp(32px, 5.2vw, 78px);
   font-weight: 500;
-  line-height: 1.16;
+  line-height: 1.12;
   letter-spacing: -0.045em;
+}
+.themes li {
+  break-inside: avoid;
 }
 .themes a {
   display: block;
@@ -333,35 +448,9 @@ html[data-contrast] .belief-text span {
 .mind :focus-visible {
   outline-color: #fff;
 }
-.brain {
-  display: block;
-  width: 100%;
-  aspect-ratio: 8 / 7;
-  /* touch: a sideways drag turns the brain; an up/down swipe still scrolls the page */
-  touch-action: pan-y;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-@media (pointer: fine) {
-  .brain {
-    cursor: grab;
-  }
-  .brain.is-dragging {
-    cursor: grabbing;
-  }
-}
 @media (max-width: 860px) {
-  .mind {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding-top: 28px;
-  }
-  .brain {
-    order: -1;
-    aspect-ratio: 5 / 4;
-  }
   .themes {
+    columns: 1;
     font-size: clamp(30px, 9.2vw, 56px);
   }
 }

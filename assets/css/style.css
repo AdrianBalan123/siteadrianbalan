@@ -17,20 +17,19 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 :root {
-  /* the palette comes from Adrian's photo: the teal wall behind him, the warm rose of his shirt.
-     The names stay (--sage = the accent colour), because the admin panel uses them too. */
-  --bg: #f3f7f7;
+  --bg: #fbf9f5;
   --card: #ffffff;
-  --sage: #1f6b72;
-  --sage-deep: #17565c; /* hover / text on the page colour */
-  --sage-soft: #dfebeb;
-  --rose: #e3a99d;
-  --rose-soft: #f7e6e1;
-  --ink: #0f262a;
-  --muted: #4d6266;
-  --line: rgba(23, 86, 92, 0.18);
-  --night: #0d2e33; /* the dark panels, the same in both themes */
-  --night-muted: #a9c6c7;
+  --sage: #5a7c6b; /* fills that carry white text: the brand sage a step darker, so the text is readable (4.6:1) */
+  --sage-pure: #7b9e89; /* the brand sage, for shapes and lines */
+  --sage-deep: #4f7060; /* hover / text on cream, keeps AA contrast */
+  --sage-soft: #e7efe9;
+  --rose: #dda5a5;
+  --rose-soft: #f6e6e4;
+  --ink: #2d3748;
+  --muted: #5a697f;
+  --line: rgba(123, 158, 137, 0.3);
+  --night: #26362e; /* the dark panels: the same sage, at night */
+  --night-muted: #b7cbbf;
 
   --sans: 'Lexend Variable', system-ui, sans-serif;
 
@@ -39,7 +38,7 @@
   --r-sm: 12px;
   --r-md: 28px;
   --r-lg: clamp(28px, 3.4vw, 48px);
-  --shadow: 0 12px 32px -8px rgba(15, 38, 42, 0.05);
+  --shadow: 0 12px 32px -8px rgba(45, 55, 72, 0.05);
   --measure: 42rem; /* max-w-2xl: comfortable reading width */
 }
 
@@ -526,7 +525,7 @@ p {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid rgba(23, 86, 92, 0.35);
+  border: 1px solid rgba(123, 158, 137, 0.35);
   background: transparent;
   color: var(--sage-deep);
   cursor: pointer;
@@ -561,11 +560,11 @@ p {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: rgba(23, 86, 92, 0.3);
+  background: rgba(123, 158, 137, 0.3);
   transition: width 0.3s, background-color 0.3s;
 }
 .quote-dots button:hover::before {
-  background: rgba(23, 86, 92, 0.5);
+  background: rgba(123, 158, 137, 0.5);
 }
 .quote-dots button[aria-current='true'] {
   width: 36px;
@@ -621,7 +620,7 @@ p {
 }
 .card:hover {
   border-color: var(--sage);
-  box-shadow: 0 18px 40px -14px rgba(15, 38, 42, 0.18);
+  box-shadow: 0 18px 40px -14px rgba(45, 55, 72, 0.18);
 }
 .card:hover h3 {
   color: var(--sage-deep);
@@ -652,7 +651,7 @@ p {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
   color: var(--sage-deep);
-  box-shadow: 0 4px 14px -4px rgba(15, 38, 42, 0.25);
+  box-shadow: 0 4px 14px -4px rgba(45, 55, 72, 0.25);
   overflow: hidden;
   transition: background-color 0.25s, color 0.25s;
 }
@@ -1386,7 +1385,7 @@ p {
   background: var(--card);
   color: var(--sage-deep);
   border: 1px solid var(--line);
-  box-shadow: 0 8px 22px -10px rgba(15, 38, 42, 0.28);
+  box-shadow: 0 8px 22px -10px rgba(45, 55, 72, 0.28);
   font-size: 14px;
 }
 .about-intro .hero-actions {
@@ -2644,7 +2643,7 @@ fieldset.field {
     color: #fff;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 18px -8px rgba(15, 38, 42, 0.45);
+    box-shadow: 0 6px 18px -8px rgba(45, 55, 72, 0.45);
   }
   .fab svg {
     width: 21px;
@@ -2696,7 +2695,7 @@ fieldset.field {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
   color: var(--sage-deep);
-  box-shadow: 0 6px 18px -8px rgba(15, 38, 42, 0.35);
+  box-shadow: 0 6px 18px -8px rgba(45, 55, 72, 0.35);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -2950,17 +2949,18 @@ fieldset.field {
 /* ---------- dark mode ---------- */
 html[data-dark] {
   color-scheme: dark;
-  --bg: #11191b;
-  --card: #18272a;
-  --sage: #2b7d84;
-  --sage-deep: #8fd0d0;
-  --sage-soft: #1c3236;
-  --rose: #e3a99d;
-  --rose-soft: #3a2a28;
-  --ink: #e8f0f0;
-  --muted: #a3b8ba;
-  --line: rgba(143, 208, 208, 0.2);
-  --night: #0b2327;
+  --bg: #15191e;
+  --card: #1d232a;
+  --sage: #5a7c6b;
+  --sage-pure: #6f937e;
+  --sage-deep: #a9cdb7;
+  --sage-soft: #243129;
+  --rose: #d99c9c;
+  --rose-soft: #3a2a2b;
+  --ink: #e7eaee;
+  --muted: #a7b0bc;
+  --line: rgba(169, 205, 183, 0.18);
+  --night: #1e2b25;
   --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
 }
 html[data-dark] .card-arrow,
@@ -2995,13 +2995,13 @@ html[data-text='3'] .site-footer {
 html[data-contrast] {
   --ink: #0f1720;
   --muted: #2f3a48;
-  --sage-deep: #0c4247;
+  --sage-deep: #355a46;
   --line: rgba(15, 23, 32, 0.45);
 }
 html[data-contrast][data-dark] {
   --ink: #ffffff;
   --muted: #d9dee5;
-  --sage-deep: #c2ecec;
+  --sage-deep: #c4e6d1;
   --line: rgba(255, 255, 255, 0.45);
 }
 html[data-contrast] .card {
@@ -3501,10 +3501,10 @@ html[data-dark] .card {
 .cta-box .btn-primary,
 html[data-dark] .cta-box .btn-primary {
   background: #fff;
-  color: #17565c;
+  color: #4f7060;
 }
 .cta-box .btn-primary:hover {
-  background: #dfebeb;
+  background: #e7efe9;
 }
 .cta-box .btn-ghost {
   border-color: rgba(255, 255, 255, 0.4);
@@ -3519,7 +3519,7 @@ html[data-dark] .cta-box .btn-primary {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: rgba(143, 208, 205, 0.16);
+  stroke: rgba(169, 205, 183, 0.18);
   stroke-width: 1.25;
 }
 .calm-lines path {
@@ -3756,7 +3756,7 @@ html[data-contrast] .essence-card {
 }
 
 html[data-dark] .card {
-  --muted: #a3b8ba;
+  --muted: #a7b0bc;
 }
 .about-intro h1 {
   font-size: clamp(46px, 7vw, 100px);
