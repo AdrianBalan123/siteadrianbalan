@@ -2601,21 +2601,6 @@ fieldset.field {
   }
 }
 @media (max-width: 560px) {
-  .site-footer ul.footer-pages {
-    display: block;
-    text-align: center;
-    text-wrap: balance;
-    line-height: 2;
-  }
-  .footer-pages li {
-    display: inline-block;
-    margin: 0 10px;
-  }
-  .footer-bottom {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
 }
 /* the floating WhatsApp button never covers the small print */
 @media (max-width: 760px) {
@@ -3816,11 +3801,47 @@ html[data-dark] .card {
 .contact-card .actions .btn {
   padding-inline: 14px;
 }
-/* phones: the emergency number is never under the round "back to top" button */
+/* phones: a short footer. Name and icons, the pages on one row, the small print; the round
+   "back to top" button has its own corner on the right */
 @media (max-width: 760px) {
+  .site-footer {
+    margin-top: 32px;
+    padding-block: 20px 18px;
+  }
+  .footer-top {
+    row-gap: 6px;
+    padding-bottom: 8px;
+  }
+  .footer-top nav {
+    justify-self: stretch;
+  }
+  .footer-pages {
+    justify-content: space-between;
+    gap: 0 6px;
+    font-size: clamp(14px, 3.9vw, 16px);
+    letter-spacing: -0.015em;
+  }
+  .footer-pages a {
+    padding-inline: 0;
+  }
   .footer-bottom {
-    padding-inline: 44px;
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 60px;
+    line-height: 1.5;
     text-wrap: balance;
+  }
+  .footer-role {
+    display: none; /* it is already under the name, above */
+  }
+  /* the footer has its own call and WhatsApp icons (main.js) */
+  html.at-footer .fab {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  html.at-footer .to-top {
+    bottom: 14px;
   }
 }
 

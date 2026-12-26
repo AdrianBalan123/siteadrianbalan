@@ -512,18 +512,21 @@
 })();
 
 // Butoanele rotunde de pe telefon (sună / WhatsApp / înapoi sus) nu stau peste text cât citești:
-// se ascund când derulezi în jos și revin când derulezi în sus, sus de tot sau la capătul paginii.
+// se ascund când derulezi în jos și revin când derulezi în sus. La capătul paginii rămâne doar „înapoi sus”:
+// subsolul are deja telefonul și WhatsApp-ul.
 // Cât completezi formularul rămân ascunse.
 (function () {
   var fabs = document.querySelectorAll('.fab, .to-top');
   if (!fabs.length) return;
   var opening = document.querySelector('.opening');
   var lastY = window.scrollY, ticking = false;
+  var footer = document.querySelector('.site-footer');
   var hide = function (on) { document.documentElement.classList.toggle('fabs-away', on); };
   var update = function () {
     ticking = false;
     var y = window.scrollY;
     var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 8;
+    document.documentElement.classList.toggle('at-footer', !!footer && footer.getBoundingClientRect().top < window.innerHeight - 60);
     if (document.activeElement && document.activeElement.matches('input, select, textarea')) hide(true);
     else if (y < 80) hide(!!opening); // the home page starts with its own contact buttons
     else if (atEnd) hide(false);

@@ -177,6 +177,7 @@
     BW = back.clientWidth;
     BH = back.clientHeight;
     scale = Math.min(W / 2.8, H / 2.45); // whole brain fits from every angle, perspective included
+    if (W < 600) scale = Math.min(W / 2.85, H / 2.35); // phones: as large as the screen allows
     fine = Math.max(0.62, Math.min(1, scale / 150));
     cx = W / 2;
     cy = H * 0.52;

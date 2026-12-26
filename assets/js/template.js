@@ -293,7 +293,7 @@ ${logo(lang)}
 <li><a href="${SITE.mapsUrl}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.cabinet)}: ${esc(SITE.address)} (${esc(t.mapWord)})" data-tip="${esc(SITE.address)}">${icon('pin')}</a></li>
 </ul>
 </div>
-<div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(t.siteName)} · <a href="${PAGES.privacy[lang]}">${esc(t.privacy)}</a></span><span>${esc(t.emergency)}</span></div>
+<div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}<span class="footer-role">, ${esc(t.role.toLowerCase())}</span> · <a href="${PAGES.privacy[lang]}">${esc(t.privacy)}</a></span><span>${esc(t.emergency)}</span></div>
 </div>
 </footer>` : ''}
 ${fabs ? `<a class="fab" href="${waLink(lang)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.waWrite)}">${icon('whatsapp')}</a>

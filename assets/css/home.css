@@ -18,9 +18,12 @@ html[data-text='3'] {
   --screen: calc(100svh / var(--zoom, 1));
   --fs: calc(min(20.5vw, 11.8svh) / var(--zoom, 1)); /* the size of the two words; everything else follows it */
   --foot: 250px; /* the text and the buttons under them */
-  /* the brain takes what is left of the screen */
-  --core-h: clamp(168px, calc(var(--screen) - 72px - var(--foot) - 34px - 1.24 * var(--fs)), calc(92vw / var(--zoom, 1)));
+  /* the brain takes what is left of the screen, so the buttons sit at its very bottom on any phone */
+  --core-h: clamp(168px, calc(var(--screen) - 73px - var(--foot) - 34px - 1.24 * var(--fs)), calc(125vw / var(--zoom, 1)));
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--screen) - 73px);
   padding-inline: var(--gutter);
 }
 html[lang='en'] .opening {
@@ -115,7 +118,7 @@ html[data-dark] .thread {
 .core {
   flex: none;
   height: var(--core-h);
-  margin-block: -0.34em -0.42em;
+  margin: -0.34em calc(-1 * var(--gutter)) -0.42em; /* from one edge of the screen to the other */
 }
 .brain {
   --brain: 95, 129, 112;
@@ -147,6 +150,7 @@ html[data-dark] .brain {
   position: relative;
   display: grid;
   gap: 18px;
+  margin-top: auto;
   padding: 22px 0 14px;
 }
 .opening-text p {
@@ -191,13 +195,19 @@ html[data-dark] .brain {
   }
 }
 
+/* upright tablets: the text needs fewer lines, the brain gets the room */
+@media (min-width: 600px) {
+  .opening {
+    --foot: 180px;
+  }
+}
+
 /* side by side: any screen wide enough for the three to share a line */
 @media (min-width: 901px), (min-width: 640px) and (orientation: landscape) {
   .opening {
     --fs: calc(min(6.8vw, 12.4svh, 148px) / var(--zoom, 1));
     display: grid;
     grid-template-rows: 1fr auto;
-    min-height: calc(var(--screen) - 72px);
     padding-inline: 0;
   }
   .opening::before {
@@ -239,6 +249,7 @@ html[data-dark] .brain {
     grid-template-columns: minmax(0, 30rem) 1fr auto;
     align-items: end;
     gap: clamp(24px, 4vw, 64px);
+    margin-top: 0;
     padding: 0 clamp(20px, 3.4vw, 56px) clamp(24px, 4.4vh, 44px);
   }
   .opening-text p {
