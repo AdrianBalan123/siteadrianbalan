@@ -164,9 +164,16 @@ export const contactActions = (cls = 'hero-actions', lang = 'ro') => {
   return `<div class="${cls}"><a class="btn btn-primary" href="${contactPath(lang)}">${icon('message')} ${esc(t.contactMe)}</a><span class="contact-pair"><a class="btn btn-ghost" href="tel:${SITE.phoneTel}" aria-label="${esc(t.callAt)} ${esc(SITE.phoneDisplay)}">${icon('phone')} ${esc(t.call)}</a><a class="btn btn-ghost" href="${waLink(lang)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a></span></div>`;
 };
 
+// The calm half of the thread on the home page: even lines, side by side (decoration for the dark panels)
+const calmLines = () =>
+  `<svg class="calm-lines" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => {
+    const y = 60 + i * 36;
+    return `<path d="M0 ${y + 46}C260 ${y + 86} 420 ${y - 34} 700 ${y - 8}S1040 ${y + 34} 1200 ${y - 30}"/>`;
+  }).join('')}</svg>`;
+
 export const ctaBox = (lang = 'ro') => {
   const t = ui(lang);
-  return `<aside class="cta-box"><div><h2>${esc(t.ctaH)}</h2><p>${esc(t.ctaP(SITE.phoneDisplay))}</p></div>${contactActions('cta-actions', lang)}</aside>`;
+  return `<aside class="cta-box">${calmLines()}<div><h2>${esc(t.ctaH)}</h2><p>${esc(t.ctaP(SITE.phoneDisplay))}</p></div>${contactActions('cta-actions', lang)}</aside>`;
 };
 
 // Images go through Vercel's image CDN: it serves WebP/AVIF at the width each screen needs.
@@ -254,7 +261,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(SITE.url + ogImage)}">
-<meta name="theme-color" content="#FBF9F5">
+<meta name="theme-color" content="#F3F7F7">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -445,7 +452,7 @@ ${shareBar(a)}
   });
 }
 
-// Carusel de recenzii (pagina Despre), cu textul complet al fiecărei recenzii
+// Carusel de recenzii (prima pagină și Despre), cu textul complet al fiecărei recenzii
 const reviews = (lang = 'ro') => {
   const en = lang === 'en';
   const texts = en ? TESTIMONIALS_EN : TESTIMONIALS.map((x) => x.text);
@@ -453,57 +460,85 @@ const reviews = (lang = 'ro') => {
     ? { h: ABOUT_EN.reviewsH, p: ABOUT_EN.reviewsLead, carousel: 'carousel', review: 'review', of: 'of', prev: 'Previous review', next: 'Next review', n: 'Review', note: ABOUT_EN.reviewsNote }
     : { h: 'Ce spun cei cu care am lucrat', p: 'Câteva gânduri primite de la pacienți după ședințe.', carousel: 'carusel', review: 'recenzie', of: 'din', prev: 'Recenzia precedentă', next: 'Recenzia următoare', n: 'Recenzia', note: 'Pentru confidențialitate, recenziile sunt anonime.' };
   return `<section class="section quote-carousel" aria-labelledby="recenzii" aria-roledescription="${L.carousel}">
-<div class="wrap">
-<div class="section-head"><div><h2 id="recenzii">${esc(L.h)}</h2><p>${esc(L.p)}</p></div></div>
-<div class="quote-card"><span class="quote-icon">${icon('quote')}</span><div class="quote-stage" aria-live="polite">${texts.map((x, i) => `<figure class="quote-slide${i ? '' : ' is-active'}" role="group" aria-roledescription="${L.review}" aria-label="${i + 1} ${L.of} ${texts.length}"${i ? ' aria-hidden="true"' : ''}><blockquote>${esc(x)}</blockquote></figure>`).join('')}</div></div>
+<div class="wrap quote-grid">
+<div class="quote-head"><h2 id="recenzii">${esc(L.h)}</h2><p>${esc(L.p)}</p></div>
+<div class="quote-card"><div class="quote-stage" aria-live="polite">${texts.map((x, i) => `<figure class="quote-slide${i ? '' : ' is-active'}" role="group" aria-roledescription="${L.review}" aria-label="${i + 1} ${L.of} ${texts.length}"${i ? ' aria-hidden="true"' : ''}><blockquote>${esc(x)}</blockquote></figure>`).join('')}</div></div>
 <div class="quote-controls" hidden><button type="button" class="quote-arrow" data-dir="-1" aria-label="${esc(L.prev)}">${icon('chevronLeft')}</button><div class="quote-dots">${texts.map((x, i) => `<button type="button" data-i="${i}" aria-label="${esc(L.n)} ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div><button type="button" class="quote-arrow" data-dir="1" aria-label="${esc(L.next)}">${icon('chevronRight')}</button></div>
 <p class="trust-note">${icon('lock')} ${esc(L.note)}</p>
 </div>
 </section>`;
 };
 
-// The themes under the landing's buttons are links: in Romanian to the articles on that theme,
+// The themes on the home page are links: in Romanian to the articles on that theme,
 // in English to the services (the articles are Romanian only)
 const TOPIC_LINKS = { Depresie: 'depresi', Anxietate: 'anxiet', Traume: 'traum', Relaționare: 'relati', Sexualitate: 'sexual', 'Dificultăți de identitate': 'identit' };
 
-// Prima pagină: doar hero-ul, pe tot ecranul. Scroll în jos (sau săgeata) duce la Despre.
-export function homePage(lang = 'ro') {
+const HOME_RO = {
+  h1: 'De la simptom la soluție. Psihologie clinică explicată pe înțelesul tău.',
+  from: 'De la', symptom: 'simptom', to: 'la', solution: 'soluție.',
+  sub: 'Psihologie clinică explicată pe înțelesul tău.',
+  lead: 'Evaluări clinice riguroase și ghidaj psihoterapeutic specializat pentru parcursul tău personal sau de cuplu. Fără jargon inutil, doar pași clari spre binele tău.',
+  howHelp: 'Cum te pot ajuta',
+  more: 'Află mai multe despre mine',
+};
+
+// each word is its own span: they fill in one by one as you scroll (home.js); without JavaScript they are simply all there
+const fillWords = (text) => {
+  const words = text.split(' ');
+  return `<p class="belief-text" style="--n:${words.length}">${words.map((w, i) => `<span style="--i:${i}">${esc(w)}</span>`).join(' ')}</p>`;
+};
+
+// Prima pagină: „simptom” | fereastra cu Adrian | „soluție”, peste firul care se descurcă (home.js),
+// apoi convingerea lui, temele cu creierul, serviciile, recenziile, ultimele articole și contactul.
+export function homePage(list = [], lang = 'ro') {
   const en = lang === 'en';
-  const H = en
-    ? HOME_EN
-    : { h1: 'De la simptom la soluție. Psihologie clinică explicată pe înțelesul tău.', from: 'De la', symptom: 'simptom', to: 'la', solution: 'soluție.', sub: 'Psihologie clinică explicată pe înțelesul tău.', lead: 'Evaluări clinice riguroase și ghidaj psihoterapeutic specializat pentru parcursul tău personal sau de cuplu. Fără jargon inutil, doar pași clari spre binele tău.', howHelp: 'Cum te pot ajuta', more: 'Află mai multe despre mine' };
-  const about = PAGES.about[lang];
+  const H = en ? HOME_EN : HOME_RO;
+  const X = en
+    ? { photo: 'Adrian Bălan, clinical psychologist', topics: 'Common topics', topicsHint: 'Choose a topic to see how I can help.', all: 'All services' }
+    : { photo: 'Adrian Bălan, psiholog clinician', topics: 'Teme frecvente', topicsHint: 'Alege o temă și citește articolele despre ea.', all: 'Toate serviciile' };
   const topics = en
     ? TOPICS_EN.map((x) => `<li><a href="${PAGES.services.en}">${esc(x)}</a></li>`).join('')
     : TOPICS.map((x) => `<li><a href="/articole?tema=${TOPIC_LINKS[x] || ''}">${esc(x)}</a></li>`).join('');
-  const body = `<section class="hero hero-full" data-next="${about}">
-<div class="hero-bg" aria-hidden="true"><div class="hero-bg-layer"></div></div>
-<div class="wrap hero-center">
+  const services = SERVICES.map((s, i) => (en ? { ...s, ...SERVICES_EN[i] } : s));
+  const latest = en ? [] : published(list).slice(0, 3);
+  const body = `<section class="opening">
+<canvas class="thread" aria-hidden="true"></canvas>
 <h1 class="sr-only">${esc(H.h1)}</h1>
-<div class="hero-stage" aria-hidden="true">
-<span class="stage-word stage-left"><small>${esc(H.from)}</small>${esc(H.symptom)}</span>
-<canvas class="hero-brain"></canvas>
-<span class="stage-word stage-right"><small>${esc(H.to)}</small><em>${esc(H.solution)}</em></span>
+<div class="stage">
+<span class="stage-word stage-from" aria-hidden="true"><small>${esc(H.from)}</small>${esc(H.symptom)}</span>
+<div class="window">${cdnImg('/assets/img/adrian-balan.jpg', { sizes: '(max-width: 760px) 92vw, 34vw', alt: X.photo, eager: true, attrs: ' width="880" height="890"' })}</div>
+<span class="stage-word stage-to" aria-hidden="true"><small>${esc(H.to)}</small>${esc(H.solution)}</span>
 </div>
-<div class="hero-copy">
-<p class="hero-sub" aria-hidden="true">${esc(H.sub)}</p>
-<p class="hero-lead">${esc(H.lead)}</p>
-<div class="hero-actions"><a class="btn btn-primary" href="${contactPath(lang)}">${icon('message')} ${esc(ui(lang).contactMe)}</a><a class="btn btn-ghost" href="${PAGES.services[lang]}">${esc(H.howHelp)}</a></div>
-<ul class="topics-line" aria-label="${en ? 'Common topics' : 'Teme frecvente'}">${topics}</ul>
+<div class="opening-foot">
+<div class="opening-text"><p class="opening-sub" aria-hidden="true">${esc(H.sub)}</p><p>${esc(H.lead)}</p></div>
+<span class="opening-rule" aria-hidden="true"></span>
+<div class="opening-actions"><a class="btn btn-primary" href="${contactPath(lang)}">${icon('message')} ${esc(ui(lang).contactMe)}</a><a class="btn btn-ghost" href="${PAGES.services[lang]}">${esc(H.howHelp)}</a></div>
 </div>
+</section>
+<section class="belief" aria-label="${esc(en ? ABOUT_EN.h1 : 'Despre mine')}">
+<div class="wrap">${fillWords(en ? ABOUT_EN.quote : QUOTE)}
+<a class="go" href="${PAGES.about[lang]}">${esc(H.more)} <span class="go-pill">${icon('arrow')}</span></a></div>
+</section>
+<section class="mind" aria-labelledby="teme">
+<div class="mind-text"><h2 id="teme">${esc(X.topics)}</h2><p>${esc(X.topicsHint)}</p><ul class="themes">${topics}</ul></div>
+<canvas class="brain" aria-hidden="true"></canvas>
+</section>
+<section class="section help" aria-labelledby="ajutor">
+<div class="wrap help-grid">
+<div class="help-head"><h2 id="ajutor">${esc(H.howHelp)}</h2><a class="btn btn-ghost" href="${PAGES.services[lang]}">${esc(X.all)}</a></div>
+<ul class="help-list">${services.map((s) => `<li><a href="${PAGES.services[lang]}#${s.id}"><span><h3>${esc(s.title)}</h3><span class="help-sum">${esc(s.summary)}</span></span><span class="go-pill">${icon('arrow')}</span></a></li>`).join('')}</ul>
 </div>
-<a class="scroll-cue" href="${about}">${esc(H.more)} ${icon('chevronDown')}</a>
-</section>`;
-  // Despre is loaded ahead of time so the scroll transition is instant:
-  // prerendered in Chrome/Edge, otherwise just downloaded (page + photo).
+</section>
+${reviews(lang)}
+${latest.length ? `<section class="section" id="alte-articole" data-slug="" aria-labelledby="ultimele"><div class="wrap"><div class="section-head"><h2 id="ultimele">Ultimele articole</h2><a href="/articole" class="btn btn-ghost">Toate articolele</a></div><div class="cards">${latest.map(card).join('')}</div></div></section>` : ''}
+<div class="wrap">${ctaBox(lang)}</div>`;
   const head = `
-<script type="speculationrules">{"prerender":[{"source":"list","urls":["${about}"],"eagerness":"immediate"}]}</script>
-<link rel="prefetch" href="${about}">
-<link rel="prefetch" href="/assets/img/adrian-balan.jpg" as="image">
+<link rel="stylesheet" href="/assets/css/home.css?v=${V}">
+<script src="/assets/js/home.js?v=${V}" defer></script>
 <script src="/assets/js/brain.js?v=${V}" defer></script>`;
   return layout(en
-    ? { title: HOME_EN.title, description: HOME_EN.description, path: '/en', current: '/en', body, head, footer: false, lang, alt: PAGES.home }
-    : { title: 'Adrian Bălan, psiholog clinician în Timișoara', description: 'Psiholog clinician în Timișoara: terapie pentru depresie, anxietate, ADHD și traumă, evaluări psihologice, suport pentru persoane LGBTQIA+. Programări la 0720 754 920.', path: '/', current: '/', body, head, footer: false, alt: PAGES.home }); // no footer: the landing is one screen, scrolling opens Despre
+    ? { title: HOME_EN.title, description: HOME_EN.description, path: '/en', current: '/en', body, head, lang, alt: PAGES.home }
+    : { title: 'Adrian Bălan, psiholog clinician în Timișoara', description: 'Psiholog clinician în Timișoara: terapie pentru depresie, anxietate, ADHD și traumă, evaluări psihologice, suport pentru persoane LGBTQIA+. Programări la 0720 754 920.', path: '/', current: '/', body, head, alt: PAGES.home });
 }
 
 // Filtre rapide pe pagina Articole: eticheta și rădăcina căutată în titlu și rezumat
@@ -563,7 +598,7 @@ export function aboutPage(lang = 'ro') {
 <div class="about-intro">
 <h1>${esc(A.h1)}</h1>
 <p class="lead">${esc(A.lead)}</p>
-<figure class="about-quote"><span class="quote-icon">${icon('quote')}</span><blockquote>${esc(A.quote)}</blockquote></figure>
+<figure class="about-quote"><blockquote>${esc(A.quote)}</blockquote></figure>
 <p>${esc(A.who)}</p>
 <div class="hero-actions about-actions"><a class="btn btn-primary" href="${contactPath(lang)}">${icon('message')} ${esc(ui(lang).contactMe)}</a><a class="quiet-link" href="${waLink(lang)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} ${esc(A.orWhatsapp)}</a></div>
 </div>
@@ -590,7 +625,7 @@ ${reviews(lang)}
 
 export function servicesPage(lang = 'ro') {
   const en = lang === 'en';
-  // each service is a closed card (icon, title, one line) that opens to the full details;
+  // each service is a closed row (title, one line) that opens to the full details;
   // the English texts come from SERVICES_EN, in the same order, with the icons of SERVICES
   const list = SERVICES.map((s, i) => (en ? { ...s, ...SERVICES_EN[i], items: s.items.map((it, k) => [it[0], SERVICES_EN[i].items[k]]) } : s));
   const item = (it) => {
@@ -604,7 +639,7 @@ export function servicesPage(lang = 'ro') {
 <div class="wrap">
 <div class="services">
 ${list.map((s) => `<details class="service" id="${s.id}">
-<summary><span class="svc-icon">${icon(s.icon || 'check')}</span><span class="svc-head"><h2>${esc(s.title)}</h2><span class="svc-summary">${esc(s.summary || '')}</span></span><span class="svc-toggle">${icon('chevronDown')}</span></summary>
+<summary><span class="svc-head"><h2>${esc(s.title)}</h2><span class="svc-summary">${esc(s.summary || '')}</span></span><span class="svc-toggle">${icon('chevronDown')}</span></summary>
 <div class="service-body"><div class="svc-left"><p class="intro">${esc(s.intro)}</p>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div><div class="svc-right"><ul class="checklist">${s.items.map(item).join('')}</ul><a class="btn btn-primary svc-book" href="${contactPath(lang)}?tema=${encodeURIComponent(s.title)}#programare">${icon('message')} ${esc(ask)}</a></div></div>
 </details>`).join('\n')}
 </div>

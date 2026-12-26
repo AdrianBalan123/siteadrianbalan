@@ -1,17 +1,17 @@
-// Creier 3D interactiv pe prima pagină: ~900 de puncte pe suprafața unui creier
+// Creier 3D interactiv pe prima pagină, pe panoul închis cu temele: ~900 de puncte pe suprafața unui creier
 // (două emisfere, lob temporal, cerebel, trunchi cerebral), legate de vecinii lor.
 // Lupă sub mouse, impulsuri care circulă pe legături, click = rafală de impulsuri,
 // tragere = rotire. Static dacă vizitatorul a cerut mișcare redusă.
 (function () {
-  var canvas = document.querySelector('.hero-brain');
+  var canvas = document.querySelector('.brain');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
   // still: no motion asked for, in the device settings or in the site's accessibility menu (early.js)
   var still = window.abA11y ? window.abA11y.still() : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var SAGE = '123, 158, 137';
-  var ROSE = '221, 165, 165';
-  var ROSE_DEEP = '196, 120, 120';
+  var SAGE = '142, 208, 205';
+  var ROSE = '240, 188, 174';
+  var ROSE_DEEP = '255, 176, 156';
 
   // ---------- shape ----------
   // x: left/right, y: up/down, z: front(+)/back(-)
@@ -168,11 +168,11 @@
     }
     ctx.lineCap = 'round';
     ctx.lineWidth = 0.9;
-    ctx.strokeStyle = 'rgba(' + SAGE + ', 0.14)'; ctx.stroke(far);
+    ctx.strokeStyle = 'rgba(' + SAGE + ', 0.2)'; ctx.stroke(far);
     ctx.lineWidth = 1.2;
-    ctx.strokeStyle = 'rgba(' + SAGE + ', 0.26)'; ctx.stroke(mid);
+    ctx.strokeStyle = 'rgba(' + SAGE + ', 0.38)'; ctx.stroke(mid);
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(' + SAGE + ', 0.40)'; ctx.stroke(near);
+    ctx.strokeStyle = 'rgba(' + SAGE + ', 0.62)'; ctx.stroke(near);
     ctx.lineWidth = 1.8;
     ctx.strokeStyle = 'rgba(' + ROSE_DEEP + ', 0.45)'; ctx.stroke(hot);
 
@@ -299,8 +299,14 @@
     for (var b = 0; b < 8; b++) fire(best, 5 + Math.floor(rand() * 4));
   });
 
+  // a theme under the mouse (or the keyboard focus) sends impulses through the brain
+  document.querySelectorAll('.themes a').forEach(function (a) {
+    var spark = function () { for (var b = 0; b < 10; b++) fire(Math.floor(rand() * nodes.length), 4); };
+    a.addEventListener('mouseenter', spark);
+    a.addEventListener('focus', spark);
+  });
+
   // drag to turn it, with a mouse or a finger, right away
-  // (a swipe anywhere else on the landing still opens Despre)
   var endDrag = function () {
     dragging = false;
     canvas.classList.remove('is-dragging');

@@ -41,7 +41,9 @@ Din admin se pot scrie articole noi (cu thumbnail), edita, ascunde sau șterge. 
 | Textele în engleză (paginile principale: /en, /en/about, /en/services, /en/contact, /en/privacy) | `assets/js/content-en.js` |
 | Meniul de accesibilitate (limbă, mod întunecat, mărimea textului, contrast, animații) | `assets/js/template.js` (textele), `assets/js/early.js` și `main.js` (funcționarea), finalul `assets/css/style.css` (aspectul) |
 | Textele și structura paginilor | `assets/js/template.js` |
-| Culori și stiluri | `assets/css/style.css` (variabilele de la început) |
+| Culori și stiluri | `assets/css/style.css` (variabilele de la început); prima pagină are în plus `assets/css/home.css` |
+| Firul din fundal și citatul care se umple (prima pagină) | `assets/js/home.js` |
+| Creierul de pe prima pagină | `assets/js/brain.js` |
 | Fotografia | `assets/img/adrian-balan.jpg` |
 | Articolele | din `/admin/` (sau `data/articole.json` + `data/continut/`) |
 

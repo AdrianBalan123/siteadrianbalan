@@ -1,8 +1,7 @@
 // Runs in <head>, before the page shows:
 // 1) the visitor's accessibility settings (dark mode, text size, contrast...) are applied right away,
 //    so the page never flashes in the wrong look; main.js runs the menu and calls abA11y.set();
-// 2) intro animations start when the page is actually shown (not while it is prerendered in the background),
-//    and Acasă ⇄ Despre (Home ⇄ About) navigations get their own "scroll" transitions.
+// 2) intro animations start when the page is actually shown (not while it is prerendered in the background).
 (function (d) {
   var html = d.documentElement;
   window.abA11y = (function () {
@@ -47,18 +46,11 @@
   var show = function () { html.classList.add('revealed'); };
   if (d.prerendering) d.addEventListener('prerenderingchange', show, { once: true });
   else show();
-  addEventListener('pagereveal', function (e) {
-    var a = window.navigation && navigation.activation;
-    var from = a && a.from && a.from.url ? new URL(a.from.url).pathname : '';
-    // clean addresses (/despre) on the live site, /despre.html in a local preview
-    var clean = function (p) { return p.replace(/\.html$/, '').replace(/\/index$/, '/'); };
-    var home = function (p) { var c = clean(p); return c === '/' || c === '/en'; };
-    var about = function (p) { var c = clean(p); return c === '/despre' || c === '/en/about'; };
-    if (!e.viewTransition) return;
-    if (home(from) && about(location.pathname)) e.viewTransition.types.add('to-about');
-    if (about(from) && home(location.pathname)) {
-      e.viewTransition.types.add('to-landing');
-      html.classList.add('no-intro');
-    }
-  });
+  // the home page opens with a short intro: once per visit (and again on reload), not on every return
+  try {
+    var nav = performance.getEntriesByType('navigation')[0];
+    if (sessionStorage.getItem('ab-intro') && (!nav || nav.type !== 'reload')) html.classList.add('no-intro');
+    var p = location.pathname.replace(/\.html$/, '');
+    if (/^\/(en|index)?$/.test(p)) sessionStorage.setItem('ab-intro', '1');
+  } catch (e) {}
 })(document);

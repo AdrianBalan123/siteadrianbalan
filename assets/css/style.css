@@ -17,24 +17,29 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 :root {
-  --bg: #fbf9f5;
+  /* the palette comes from Adrian's photo: the teal wall behind him, the warm rose of his shirt.
+     The names stay (--sage = the accent colour), because the admin panel uses them too. */
+  --bg: #f3f7f7;
   --card: #ffffff;
-  --sage: #7b9e89;
-  --sage-deep: #5f8170; /* hover / text on cream, keeps AA contrast */
-  --sage-soft: #e7efe9;
-  --rose: #dda5a5;
-  --rose-soft: #f6e6e4;
-  --ink: #2d3748;
-  --muted: #64748b;
-  --line: rgba(123, 158, 137, 0.2);
+  --sage: #1f6b72;
+  --sage-deep: #17565c; /* hover / text on the page colour */
+  --sage-soft: #dfebeb;
+  --rose: #e3a99d;
+  --rose-soft: #f7e6e1;
+  --ink: #0f262a;
+  --muted: #4d6266;
+  --line: rgba(23, 86, 92, 0.18);
+  --night: #0d2e33; /* the dark panels, the same in both themes */
+  --night-muted: #a9c6c7;
 
   --sans: 'Lexend Variable', system-ui, sans-serif;
 
-  --wrap: 1180px;
+  --wrap: 1280px;
   --gutter: clamp(20px, 5vw, 40px);
   --r-sm: 12px;
-  --r-md: 16px;
-  --shadow: 0 12px 32px -8px rgba(45, 55, 72, 0.05);
+  --r-md: 28px;
+  --r-lg: clamp(28px, 3.4vw, 48px);
+  --shadow: 0 12px 32px -8px rgba(15, 38, 42, 0.05);
   --measure: 42rem; /* max-w-2xl: comfortable reading width */
 }
 
@@ -52,16 +57,6 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  background-color: transparent;
-  /* every page except the landing (which has its own moving gradient): the same mood at the top,
-     sage in the corners and a faint rose glow, fading into the plain cream where the reading starts */
-  background-image:
-    radial-gradient(38% 52% at 0% 0%, rgba(123, 158, 137, 0.42) 0%, transparent 70%),
-    radial-gradient(34% 46% at 100% 4%, rgba(123, 158, 137, 0.34) 0%, transparent 70%),
-    radial-gradient(30% 34% at 62% 20%, rgba(221, 165, 165, 0.26) 0%, transparent 72%),
-    linear-gradient(180deg, rgba(232, 240, 234, 0.75) 0%, transparent 100%);
-  background-size: 100% 760px;
-  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
@@ -189,32 +184,6 @@ p {
   backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s, background-color 0.2s;
-}
-/* every page except the landing: a very soft gradient behind the whole page, wherever you scroll —
-   sage in the corners, a hint of rose. A fixed layer, so scrolling repaints nothing. */
-body:not(:has(.hero-full))::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(50% 45% at 0% 100%, rgba(123, 158, 137, 0.26) 0%, transparent 70%),
-    radial-gradient(45% 50% at 100% 60%, rgba(221, 165, 165, 0.2) 0%, transparent 70%),
-    radial-gradient(45% 45% at 100% 100%, rgba(123, 158, 137, 0.2) 0%, transparent 70%),
-    radial-gradient(40% 40% at 0% 40%, rgba(221, 165, 165, 0.16) 0%, transparent 70%),
-    radial-gradient(40% 35% at 55% 50%, rgba(231, 239, 233, 0.6) 0%, transparent 72%);
-}
-/* narrow screens: the same top gradient, with wider shapes so the rose reads as a glow, not a streak */
-@media (max-width: 560px) {
-  body {
-    background-image:
-      radial-gradient(70% 40% at 0% 0%, rgba(123, 158, 137, 0.42) 0%, transparent 70%),
-      radial-gradient(60% 34% at 100% 4%, rgba(123, 158, 137, 0.34) 0%, transparent 70%),
-      radial-gradient(70% 28% at 65% 22%, rgba(221, 165, 165, 0.24) 0%, transparent 72%),
-      linear-gradient(180deg, rgba(232, 240, 234, 0.75) 0%, transparent 100%);
-    background-size: 100% 680px;
-  }
 }
 /* transparent at the top so the background gradient shows through, frosted once you scroll */
 .site-header:not([data-scrolled='true']):not([data-open='true']) {
@@ -398,73 +367,6 @@ body:not(:has(.hero-full))::before {
   max-width: var(--measure);
 }
 
-/* ---------- hero (home: one centered message, full screen) ---------- */
-.hero {
-  padding-block: clamp(56px, 10vw, 120px) clamp(48px, 7vw, 80px);
-}
-.hero-full {
-  position: relative;
-  /* clip sideways only, so the shapes can fade softly under the header */
-  overflow-x: clip;
-  min-height: calc(100vh - 63px);
-  min-height: calc(100svh - 63px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 40px 104px;
-}
-.scroll-cue {
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 12px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.scroll-cue:hover {
-  color: var(--sage-deep);
-}
-.scroll-cue svg {
-  width: 22px;
-  height: 22px;
-  color: var(--sage);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-cue svg {
-    animation: nudge 2s ease-in-out infinite;
-  }
-  @keyframes nudge {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(5px); }
-  }
-}
-/* short screens (small phones, landscape laptops): tighten the hero so the cue stays visible */
-@media (max-height: 820px) {
-  .hero-full {
-    padding-block: 16px 72px;
-  }
-  .scroll-cue {
-    bottom: 12px;
-  }
-  .hero-full .hero-lead {
-    margin-top: 10px;
-    font-size: 16px;
-  }
-  .hero-full .hero-actions {
-    margin-top: 22px;
-  }
-  .hero-full .topics-line {
-    margin-top: 20px;
-  }
-}
 /* page transitions (browsers that support them): soft fade by default */
 @view-transition {
   navigation: auto;
@@ -478,500 +380,16 @@ body:not(:has(.hero-full))::before {
 .site-header {
   view-transition-name: site-header;
 }
-/* Acasă → Despre: the landing slides up and away, Despre rises in, like one continuous scroll */
-html:active-view-transition-type(to-about)::view-transition-old(root) {
-  animation: vt-up-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-html:active-view-transition-type(to-about)::view-transition-new(root) {
-  animation: vt-up-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-@keyframes vt-up-out {
-  to {
-    transform: translateY(-14%);
-    opacity: 0;
-  }
-}
-@keyframes vt-up-in {
-  from {
-    transform: translateY(22%);
-    opacity: 0;
-  }
-}
-/* Despre → Acasă: the reverse, Despre slides down and the landing comes in from above */
-html:active-view-transition-type(to-landing)::view-transition-old(root) {
-  animation: vt-down-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-html:active-view-transition-type(to-landing)::view-transition-new(root) {
-  animation: vt-down-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-@keyframes vt-down-out {
-  to {
-    transform: translateY(14%);
-    opacity: 0;
-  }
-}
-@keyframes vt-down-in {
-  from {
-    transform: translateY(-22%);
-    opacity: 0;
-  }
-}
-.leaving-down main {
-  animation: vt-down-out 0.38s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-/* same idea for browsers without view transitions */
-.leaving main {
-  animation: vt-up-out 0.38s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-/* landing background: a soft gradient in the palette (cream, light sage, light rose) that drifts slowly.
-   Its box reaches up under the transparent header but stops at the bottom of the screen, so it never
-   makes the page scrollable. The colours sit on an oversized layer that only moves (transform), so the
-   animation stays cheap: nothing is repainted frame by frame. */
-/* the grey text on the landing is a step darker so it stays readable (≥ 4.5:1) on the tinted background */
-.hero-full {
-  --muted: #48546a;
-}
-.hero-bg {
-  position: absolute;
-  inset: -200px 0 0;
-  z-index: 0;
-  overflow: clip;
-  pointer-events: none;
-  background: var(--bg);
-}
-/* colour with a job: warm rose glows behind the green things (the brain, "soluție") so they stand out,
-   and the sage tints stay at the edges and corners, where nothing green sits */
-.hero-bg-layer {
-  position: absolute;
-  inset: -12%;
-  /* positions are in the oversized layer: the visible screen spans about 10–90% across and 20–90% down */
-  background:
-    radial-gradient(22% 26% at 50% 48%, rgba(221, 165, 165, 0.5) 0%, rgba(246, 230, 228, 0.6) 50%, transparent 78%),
-    radial-gradient(13% 15% at 68% 49%, rgba(246, 230, 228, 0.95) 0%, transparent 72%),
-    radial-gradient(26% 32% at 10% 22%, rgba(123, 158, 137, 0.62) 0%, transparent 70%),
-    radial-gradient(22% 28% at 90% 22%, rgba(123, 158, 137, 0.5) 0%, transparent 70%),
-    radial-gradient(28% 30% at 11% 86%, rgba(123, 158, 137, 0.66) 0%, transparent 72%),
-    radial-gradient(26% 30% at 89% 86%, rgba(123, 158, 137, 0.6) 0%, transparent 72%),
-    linear-gradient(180deg, #f3f5f0 0%, var(--bg) 40%, #f8f2ee 100%);
-  will-change: transform;
-}
-/* phones: the brain sits near the top, so the rose glow moves up with it; the green stays on the sides */
-@media (max-width: 560px) {
-  .hero-bg-layer {
-    background:
-      radial-gradient(40% 16% at 50% 37%, rgba(221, 165, 165, 0.5) 0%, rgba(246, 230, 228, 0.6) 50%, transparent 78%),
-      radial-gradient(34% 22% at 10% 22%, rgba(123, 158, 137, 0.6) 0%, transparent 70%),
-      radial-gradient(30% 20% at 90% 24%, rgba(123, 158, 137, 0.5) 0%, transparent 70%),
-      radial-gradient(40% 20% at 11% 85%, rgba(123, 158, 137, 0.62) 0%, transparent 72%),
-      radial-gradient(38% 20% at 89% 86%, rgba(123, 158, 137, 0.58) 0%, transparent 72%),
-      linear-gradient(180deg, #f3f5f0 0%, var(--bg) 40%, #f8f2ee 100%);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-bg-layer {
-    animation: hero-bg-drift 22s ease-in-out infinite alternate;
-  }
-  /* a slow breathing drift, small enough that the rose stays behind the brain */
-  @keyframes hero-bg-drift {
-    0% {
-      transform: translate(0, 0) scale(1);
-    }
-    50% {
-      transform: translate(-1.5%, 1%) scale(1.04);
-    }
-    100% {
-      transform: translate(1.5%, -1%) scale(1.02);
-    }
-  }
-}
-/* the title on both sides of the brain:  De la simptom  [brain]  la soluție. */
-.hero-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-areas: 'left brain right';
-  align-items: center;
-  column-gap: clamp(6px, 1.4vw, 20px);
-  width: 100%;
-  font-family: var(--sans);
-  color: var(--ink);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-/* the title: "simptom" bold in ink, "soluție" bolder in sage, the small words light and quiet */
-.stage-word {
-  white-space: nowrap;
-  font-family: var(--sans);
-  font-size: clamp(18px, 3.6vw, 54px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-/* the small connecting words sit just above the big ones, light and quiet */
-.stage-word small {
-  display: block;
-  margin-bottom: 0.15em;
-  font-size: max(0.4em, 15px);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  color: var(--muted);
-}
-.stage-left {
-  grid-area: left;
-  justify-self: end;
-  text-align: right;
-}
-.stage-right {
-  grid-area: right;
-  justify-self: start;
-  text-align: left;
-}
-/* the highlighted word: bolder, in sage */
-.stage-right em {
-  font-style: normal;
-  font-weight: 700;
-  color: var(--sage-deep); /* fallback where text gradients are not supported */
-}
-/* "soluție." in a gradient from the palette: deep sage → sage → deep rose, drifting slowly */
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .stage-right em {
-    background: linear-gradient(100deg, var(--sage-deep) 0%, var(--sage) 35%, #b9757a 70%, var(--sage-deep) 100%);
-    background-size: 220% 100%;
-    background-position: 0% 50%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    padding-right: 0.04em; /* the clip would shave the last letter's edge */
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .stage-right em {
-      animation: solutie-drift 9s ease-in-out infinite alternate;
-    }
-    @keyframes solutie-drift {
-      to {
-        background-position: 100% 50%;
-      }
-    }
-  }
-}
-/* interactive brain in the middle: it takes the height the rest of the landing leaves free */
-.hero-brain {
-  grid-area: brain;
-  display: block;
-  width: min(560px, 40vw);
-  height: clamp(120px, calc(100vh - 480px), 500px);
-  height: clamp(120px, calc(100svh - 480px), 500px);
-  /* touch: a sideways drag turns the brain; an up/down swipe is left to the page
-     (it opens Despre), so a finger on the brain never freezes the scroll */
-  touch-action: pan-y;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-@media (max-width: 760px) {
-  /* phones: the brain keeps the proportions of its drawing, so no empty bands around it */
-  .hero-brain {
-    width: 46vw;
-    height: auto;
-    aspect-ratio: 4 / 3;
-  }
-}
-@media (max-width: 340px) {
-  .hero-brain {
-    width: 40vw;
-  }
-  .hero-full p.hero-lead {
-    font-size: 13.5px;
-  }
-  .hero-full ul.topics-line {
-    font-size: 13.5px;
-  }
-}
-/* landing: the paragraph and the two buttons share one width; both buttons the same size */
-.hero-full .hero-copy {
-  --copy-w: min(100%, 600px);
-}
-.hero-full .hero-lead {
-  width: var(--copy-w);
-  max-width: none;
-  text-wrap: pretty;
-}
-.hero-full .hero-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: var(--copy-w);
-}
-.hero-full .hero-actions .btn {
-  justify-content: center;
-}
-@media (max-width: 560px) {
-  .hero-full .hero-actions {
-    grid-template-columns: 1fr;
-  }
-}
-/* laptops (wide but short): give the brain most of the height, tighten the text under it */
-@media (min-width: 761px) and (max-height: 1000px) {
-  .hero-full {
-    padding-block: 4px 64px;
-  }
-  .hero-full .hero-brain {
-    width: min(620px, 44vw);
-    height: clamp(200px, calc(100vh - 360px), 520px);
-    height: clamp(200px, calc(100svh - 360px), 520px);
-  }
-  .hero-full .hero-sub {
-    margin-top: 6px;
-    font-size: clamp(17px, 1.6vw, 22px);
-  }
-  .hero-full .hero-lead {
-    margin-top: 8px;
-    font-size: 15.5px;
-    line-height: 1.55;
-  }
-  .hero-full .hero-actions {
-    margin-top: 16px;
-  }
-  .hero-full .hero-actions .btn {
-    min-height: 44px;
-  }
-  .hero-full .topics-line {
-    margin-top: 14px;
-    line-height: 1.4;
-  }
-  .scroll-cue {
-    bottom: 6px;
-  }
-}
-/* phones: a big brain on top, the title under it on one centred line, read as a sentence:
-     De la simptom la soluție.          */
-@media (max-width: 560px) {
-  /* the brain spans the whole row; the two halves of the title sit snugly in the middle columns,
-     the outer 1fr columns soak up the brain's extra width so nothing stretches between the words */
-  .hero-full .hero-stage {
-    grid-template-columns: 1fr auto auto 1fr;
-    grid-template-areas:
-      'brain brain brain brain'
-      '. left right .';
-    align-items: baseline;
-    column-gap: 0;
-    row-gap: 2px;
-  }
-  .hero-full .hero-brain {
-    justify-self: center;
-  }
-  .hero-full .stage-right {
-    margin-left: 0.3em;
-  }
-  .hero-full .stage-left,
-  .hero-full .stage-right {
-    justify-self: auto;
-    text-align: left;
-  }
-  .hero-full .hero-brain {
-    width: min(80vw, 44vh);
-    height: auto;
-    aspect-ratio: 16 / 11;
-    margin-bottom: 6px;
-  }
-  .hero-full .stage-word {
-    font-size: clamp(24px, 8vw, 36px);
-  }
-  .hero-full .stage-word small {
-    display: inline;
-    margin: 0 0.32em 0 0;
-    font-size: 0.6em;
-  }
-}
-/* phones: start right under the header and spread the rest out, buttons the same width */
-@media (max-width: 560px) {
-  .hero-full {
-    justify-content: flex-start;
-    padding-block: clamp(6px, 2vh, 24px) 84px;
-  }
-  .hero-full .hero-sub {
-    margin-top: clamp(12px, 2.6vh, 28px);
-  }
-  .hero-full .hero-lead {
-    margin-top: clamp(8px, 1.4vh, 14px);
-  }
-  .hero-full .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-    margin-top: clamp(16px, 3.2vh, 32px);
-  }
-  .hero-full .hero-actions .btn {
-    justify-content: center;
-  }
-  .hero-full .topics-line {
-    margin-top: clamp(14px, 2.8vh, 30px);
-    font-size: 16px;
-    line-height: 1.75;
-  }
-}
-/* narrow phones: a touch smaller and closer together so the topics still sit on two lines */
-@media (max-width: 400px) {
-  .hero-full .topics-line {
-    font-size: 15px;
-  }
-  .hero-full .topics-line li {
-    margin-inline: 0.32em;
-  }
-}
-/* small, short phones: tighter text so the whole landing still fits one screen */
-@media (max-width: 560px) and (max-height: 800px) {
-  .hero-full .hero-brain {
-    width: min(72vw, 33vh);
-  }
-  .hero-full .hero-sub {
-    font-size: 15.5px;
-  }
-  .hero-full .hero-lead {
-    font-size: 15px;
-  }
-  .hero-full {
-    padding-bottom: 76px;
-  }
-  .hero-full .hero-actions {
-    margin-top: 16px;
-  }
-  .hero-full .topics-line {
-    margin-top: 12px;
-  }
-}
-@media (max-width: 560px) and (max-height: 700px) {
-  .hero-full .hero-brain {
-    width: min(60vw, 27vh);
-  }
-  .hero-full {
-    padding-bottom: 66px;
-  }
-  .hero-full .scroll-cue {
-    padding-top: 2px;
-  }
-  .hero-full .hero-sub {
-    margin-top: 10px;
-  }
-  .hero-full .hero-lead {
-    font-size: 14.5px;
-    line-height: 1.55;
-  }
-  .hero-full .hero-actions {
-    margin-top: 16px;
-    gap: 8px;
-  }
-  .hero-full .hero-actions .btn {
-    min-height: 42px;
-  }
-  .hero-full .topics-line {
-    margin-top: 12px;
-  }
-}
-@media (pointer: fine) {
-  .hero-brain {
-    cursor: grab;
-  }
-  .hero-brain.is-dragging {
-    cursor: grabbing;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-brain {
-    animation: brain-in 1.4s ease both;
-  }
-  @keyframes brain-in {
-    from {
-      opacity: 0;
-      transform: scale(0.92);
-    }
-  }
-  /* back from Despre: the landing arrives already in place, the page transition is the only motion */
-  .no-intro .hero-brain,
-  .no-intro .hero-center > * {
-    animation: none;
-  }
-}
-.hero-full .hero-center,
-.hero-full .scroll-cue {
-  z-index: 1;
-}
-.hero-full .hero-center {
-  position: relative;
-}
-.topics-line {
-  list-style: none;
-  margin: clamp(28px, 4vw, 44px) 0 0;
-  padding: 0;
-  font-family: var(--sans);
-  font-size: clamp(14px, 2.95cqi, 18px); /* grows with the column, as long as all topics fit on one line */
-  line-height: 1.7;
-  color: var(--muted);
-  /* narrow columns: two even rows, never one topic alone */
-  text-align: center;
-  text-wrap: balance;
-}
-.topics-line li {
-  display: inline-block;
-  margin: 0 0.45em;
-  white-space: nowrap;
-}
-/* wide enough: everything on one line */
-@container (min-width: 520px) {
-  .topics-line {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: 0.9em;
-  }
-  .topics-line li {
-    margin: 0;
-  }
-}
-.hero-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  container-type: inline-size; /* the topics line sizes itself to this column */
-}
-.hero-sub {
-  margin-top: clamp(14px, 2.2vh, 24px);
-  font-family: var(--sans);
-  font-size: clamp(17px, 1.9vw, 26px);
-  line-height: 1.3;
-  color: var(--sage-deep);
-}
-.hero-lead {
-  margin-top: 14px;
-  max-width: 54ch;
-  font-size: clamp(16px, 1.4vw, 18px);
-  color: var(--muted);
-  text-wrap: balance;
-}
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
   margin-top: 26px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-center > * {
-    animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .hero-center > :nth-child(2) { animation-delay: 0.08s; }
-  .hero-center > :nth-child(3) { animation-delay: 0.16s; }
-  .hero-center > :nth-child(4) { animation-delay: 0.24s; }
-  .hero-center > :nth-child(5) { animation-delay: 0.32s; }
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
 }
 
@@ -1108,7 +526,7 @@ html:active-view-transition-type(to-landing)::view-transition-new(root) {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid rgba(123, 158, 137, 0.35);
+  border: 1px solid rgba(23, 86, 92, 0.35);
   background: transparent;
   color: var(--sage-deep);
   cursor: pointer;
@@ -1143,11 +561,11 @@ html:active-view-transition-type(to-landing)::view-transition-new(root) {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: rgba(123, 158, 137, 0.3);
+  background: rgba(23, 86, 92, 0.3);
   transition: width 0.3s, background-color 0.3s;
 }
 .quote-dots button:hover::before {
-  background: rgba(123, 158, 137, 0.5);
+  background: rgba(23, 86, 92, 0.5);
 }
 .quote-dots button[aria-current='true'] {
   width: 36px;
@@ -1203,7 +621,7 @@ html:active-view-transition-type(to-landing)::view-transition-new(root) {
 }
 .card:hover {
   border-color: var(--sage);
-  box-shadow: 0 18px 40px -14px rgba(45, 55, 72, 0.18);
+  box-shadow: 0 18px 40px -14px rgba(15, 38, 42, 0.18);
 }
 .card:hover h3 {
   color: var(--sage-deep);
@@ -1234,7 +652,7 @@ html:active-view-transition-type(to-landing)::view-transition-new(root) {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
   color: var(--sage-deep);
-  box-shadow: 0 4px 14px -4px rgba(45, 55, 72, 0.25);
+  box-shadow: 0 4px 14px -4px rgba(15, 38, 42, 0.25);
   overflow: hidden;
   transition: background-color 0.25s, color 0.25s;
 }
@@ -1968,7 +1386,7 @@ html:active-view-transition-type(to-landing)::view-transition-new(root) {
   background: var(--card);
   color: var(--sage-deep);
   border: 1px solid var(--line);
-  box-shadow: 0 8px 22px -10px rgba(45, 55, 72, 0.28);
+  box-shadow: 0 8px 22px -10px rgba(15, 38, 42, 0.28);
   font-size: 14px;
 }
 .about-intro .hero-actions {
@@ -3226,7 +2644,7 @@ fieldset.field {
     color: #fff;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 18px -8px rgba(45, 55, 72, 0.45);
+    box-shadow: 0 6px 18px -8px rgba(15, 38, 42, 0.45);
   }
   .fab svg {
     width: 21px;
@@ -3278,7 +2696,7 @@ fieldset.field {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
   color: var(--sage-deep);
-  box-shadow: 0 6px 18px -8px rgba(45, 55, 72, 0.35);
+  box-shadow: 0 6px 18px -8px rgba(15, 38, 42, 0.35);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -3532,52 +2950,22 @@ fieldset.field {
 /* ---------- dark mode ---------- */
 html[data-dark] {
   color-scheme: dark;
-  --bg: #15191e;
-  --card: #1d232a;
-  --sage: #6f937e;
-  --sage-deep: #a9cdb7;
-  --sage-soft: #243129;
-  --rose: #d99c9c;
-  --rose-soft: #3a2a2b;
-  --ink: #e7eaee;
-  --muted: #a7b0bc;
-  --line: rgba(169, 205, 183, 0.18);
+  --bg: #11191b;
+  --card: #18272a;
+  --sage: #2b7d84;
+  --sage-deep: #8fd0d0;
+  --sage-soft: #1c3236;
+  --rose: #e3a99d;
+  --rose-soft: #3a2a28;
+  --ink: #e8f0f0;
+  --muted: #a3b8ba;
+  --line: rgba(143, 208, 208, 0.2);
+  --night: #0b2327;
   --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
-}
-html[data-dark] body {
-  background-image:
-    radial-gradient(38% 52% at 0% 0%, rgba(111, 147, 126, 0.22) 0%, transparent 70%),
-    radial-gradient(34% 46% at 100% 4%, rgba(111, 147, 126, 0.16) 0%, transparent 70%),
-    radial-gradient(30% 34% at 62% 20%, rgba(217, 156, 156, 0.1) 0%, transparent 72%);
-}
-html[data-dark] body:not(:has(.hero-full))::before {
-  background:
-    radial-gradient(50% 45% at 0% 100%, rgba(111, 147, 126, 0.12) 0%, transparent 70%),
-    radial-gradient(45% 50% at 100% 60%, rgba(217, 156, 156, 0.07) 0%, transparent 70%);
-}
-html[data-dark] .hero-full {
-  --muted: #b4bdc8;
-}
-html[data-dark] .hero-bg-layer {
-  background:
-    radial-gradient(22% 26% at 50% 48%, rgba(217, 156, 156, 0.16) 0%, transparent 78%),
-    radial-gradient(26% 32% at 10% 22%, rgba(111, 147, 126, 0.28) 0%, transparent 70%),
-    radial-gradient(22% 28% at 90% 22%, rgba(111, 147, 126, 0.22) 0%, transparent 70%),
-    radial-gradient(28% 30% at 11% 86%, rgba(111, 147, 126, 0.28) 0%, transparent 72%),
-    radial-gradient(26% 30% at 89% 86%, rgba(111, 147, 126, 0.24) 0%, transparent 72%),
-    var(--bg);
-}
-html[data-dark] .card {
-  --muted: #a7b0bc;
-  background: linear-gradient(165deg, #20272e 0%, #1d232a 45%, #1f2a24 75%, #2a2324 100%);
 }
 html[data-dark] .card-arrow,
 html[data-dark] .to-top {
   background: rgba(29, 35, 42, 0.94);
-}
-html[data-dark] .cta-box .btn-primary {
-  background: var(--ink);
-  color: var(--bg);
 }
 html[data-dark] .btn-primary,
 html[data-dark] .fab {
@@ -3607,16 +2995,15 @@ html[data-text='3'] .site-footer {
 html[data-contrast] {
   --ink: #0f1720;
   --muted: #2f3a48;
-  --sage-deep: #355a46;
+  --sage-deep: #0c4247;
   --line: rgba(15, 23, 32, 0.45);
 }
 html[data-contrast][data-dark] {
   --ink: #ffffff;
   --muted: #d9dee5;
-  --sage-deep: #c4e6d1;
+  --sage-deep: #c2ecec;
   --line: rgba(255, 255, 255, 0.45);
 }
-html[data-contrast] .hero-full,
 html[data-contrast] .card {
   --muted: var(--ink);
 }
@@ -3799,18 +3186,6 @@ html[data-motion]::view-transition-new(*) {
   overflow: visible;
 }
 
-/* the themes on the landing are links (Romanian: articles on that theme; English: services) */
-.topics-line a {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px dotted currentColor;
-  padding-block: 2px;
-}
-.topics-line a:hover {
-  color: var(--sage-deep);
-  border-bottom-style: solid;
-}
-
 /* footer: bigger tap targets; icons never pushed off a narrow screen */
 .footer-pages a {
   display: inline-block;
@@ -3857,5 +3232,594 @@ html[data-motion]::view-transition-new(*) {
   .page-head h1 {
     font-size: clamp(30px, 9.5vw, 38px);
     overflow-wrap: break-word;
+  }
+}
+
+/* =====================================================================
+   Designul cu fereastra (dec. 2026): tipografie mare, capsule, panouri închise.
+   Prima pagină are în plus home.css.
+   ===================================================================== */
+.header-inner {
+  height: 72px;
+  max-width: none;
+  padding-inline: clamp(20px, 3.4vw, 56px);
+}
+.nav a {
+  position: relative;
+  font-size: 15px;
+  font-weight: 400;
+}
+.nav a:hover {
+  background: none;
+  color: var(--sage-deep);
+}
+.nav a[aria-current='page'] {
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+.btn {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.btn-sm {
+  min-height: 42px;
+  padding-inline: 18px;
+  font-size: 15px;
+}
+.a11y-btn,
+.menu-btn {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sage-soft);
+}
+@media (min-width: 961px) {
+  /* the current page: a small line under its name, the closed version of the window */
+  .nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--sage);
+  }
+}
+@media (max-width: 960px) {
+  .site-header[data-open='true'] .nav {
+    top: 72px;
+    padding-block: 12px 24px;
+  }
+  .site-header[data-open='true'] .nav a {
+    padding: 10px 4px;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .site-header[data-open='true'] .nav a[aria-current='page'] {
+    color: var(--sage-deep);
+  }
+  .site-header[data-open='true'] .nav .nav-call {
+    margin-top: 14px;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* titles */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.03em;
+}
+.page-head {
+  padding-block: clamp(48px, 7vw, 104px) clamp(28px, 4vw, 56px);
+}
+.page-head h1,
+.about-intro h1 {
+  font-size: clamp(46px, 8vw, 116px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  max-width: none;
+}
+.page-head p {
+  font-size: 19px;
+}
+.section-head h2,
+.about-how-text h2,
+.quote-head h2 {
+  font-size: clamp(36px, 4.8vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+.section-head {
+  align-items: center;
+}
+
+/* ---------- reviews: heading and arrows on the left, the words large on the right ---------- */
+.quote-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 0 clamp(28px, 6vw, 96px);
+}
+.quote-head p {
+  margin-top: 14px;
+  color: var(--muted);
+}
+.quote-carousel .quote-card {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+/* wide screens: the longest review sets the height, so the page never jumps when they change on their own.
+   Phones: the height follows the review on show, and they change only when the visitor asks (main.js) */
+.quote-carousel .quote-stage {
+  text-align: left;
+}
+@media (min-width: 861px) {
+  .quote-carousel .quote-stage {
+    height: auto !important;
+  }
+}
+.quote-carousel .quote-slide {
+  align-items: flex-start;
+}
+.quote-carousel .quote-slide blockquote {
+  max-width: none;
+  color: var(--ink);
+  font-size: clamp(20px, 2.1vw, 29px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.quote-controls {
+  justify-content: flex-start;
+  gap: 10px;
+  padding-top: 28px;
+}
+.quote-arrow {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--sage-soft);
+}
+.quote-arrow:hover {
+  background: var(--sage);
+  color: #fff;
+}
+.quote-carousel .trust-note {
+  text-align: left;
+}
+@media (max-width: 860px) {
+  .quote-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .quote-carousel .quote-card {
+    grid-column: 1;
+    grid-row: auto;
+    order: 2;
+    margin-top: 28px;
+  }
+  .quote-carousel .trust-note {
+    order: 3;
+  }
+}
+
+/* ---------- article cards: the picture and the title, no box around them ---------- */
+.cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 44px 24px;
+}
+.card,
+html[data-dark] .card {
+  overflow: visible;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  box-shadow: none;
+}
+.card:hover {
+  box-shadow: none;
+}
+.card .thumb {
+  border-radius: var(--r-md);
+  isolation: isolate;
+}
+.card-body {
+  padding: 18px 4px 0;
+}
+.card h3 {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.card-arrow {
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  box-shadow: none;
+}
+.article-list:not(.is-filtered) > .card:first-child .card-body::before {
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  font-weight: 500;
+}
+.article-list:not(.is-filtered) > .card:first-child h3 {
+  font-size: clamp(25px, 3.5vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.article-cover {
+  border-radius: var(--r-lg);
+}
+.article-head h1 {
+  letter-spacing: -0.045em;
+}
+.share-btn {
+  border-color: transparent;
+  background: var(--sage-soft);
+}
+
+/* ---------- "Vrei să vorbim?": the dark panel that closes a page ---------- */
+.cta-box {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+  margin-top: clamp(56px, 8vw, 120px);
+  padding: clamp(32px, 6vw, 88px);
+  border-radius: var(--r-lg);
+  background: var(--night);
+}
+.cta-box h2 {
+  font-size: clamp(42px, 8vw, 116px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+.cta-box p {
+  margin-top: clamp(14px, 2vw, 26px);
+  color: var(--night-muted);
+  opacity: 1;
+  font-size: clamp(17px, 1.5vw, 20px);
+}
+.cta-box .btn-primary,
+html[data-dark] .cta-box .btn-primary {
+  background: #fff;
+  color: #17565c;
+}
+.cta-box .btn-primary:hover {
+  background: #dfebeb;
+}
+.cta-box .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.cta-box :focus-visible {
+  outline-color: #fff;
+}
+.calm-lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(143, 208, 205, 0.16);
+  stroke-width: 1.25;
+}
+.calm-lines path {
+  vector-effect: non-scaling-stroke;
+}
+article .cta-box h2 {
+  font-size: clamp(38px, 6vw, 76px);
+}
+
+/* ---------- Despre ---------- */
+.about-hero-grid {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+.arch {
+  border-radius: 999px;
+  box-shadow: none;
+  background: #5e979f;
+}
+.about-photo .arch {
+  max-width: 460px;
+  aspect-ratio: 4 / 5.2;
+}
+@media (min-width: 861px) {
+  .about-photo .arch {
+    width: min(460px, calc((100svh - 72px - 110px) * 0.77));
+    margin-inline: 0;
+  }
+}
+.about-intro {
+  max-width: 48rem;
+}
+.about-quote {
+  margin: 26px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.about-quote blockquote {
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-weight: 500;
+  line-height: 1.36;
+  letter-spacing: -0.025em;
+}
+.about-photo .about-tags li {
+  border: 0;
+  box-shadow: none;
+}
+.about-how-grid {
+  align-items: start;
+}
+.value {
+  gap: 18px;
+  padding-block: 24px;
+}
+.value-icon {
+  width: 26px;
+  height: 30px;
+  background: none;
+}
+.value-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.value h3 {
+  font-size: 22px;
+  font-weight: 500;
+}
+.essence-card {
+  margin-top: clamp(56px, 8vw, 120px);
+  padding: clamp(32px, 6vw, 88px);
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--sage-soft);
+  text-align: left;
+}
+.essence-card h2 {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+.essence-card p {
+  max-width: 34em;
+  margin-inline: 0;
+  font-size: clamp(22px, 2.9vw, 42px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+@media (max-width: 860px) {
+  .about-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-intro,
+  .about-how-text,
+  main:has(.about-hero) .cta-box {
+    text-align: left;
+    text-wrap: wrap;
+  }
+  .about-intro .hero-actions,
+  main:has(.about-hero) .cta-actions {
+    justify-content: flex-start;
+  }
+  main:has(.about-hero) .cta-box {
+    justify-items: stretch;
+  }
+  .about-quote {
+    margin-top: 24px;
+    padding: 0;
+  }
+  .values {
+    max-width: none;
+  }
+}
+
+/* ---------- Servicii: rows with a line between them ---------- */
+main:has(.services) .page-head {
+  text-align: left;
+}
+.services {
+  gap: 0;
+}
+.service {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.service summary {
+  gap: 24px;
+  padding: clamp(22px, 2.6vw, 36px) 0;
+}
+.service h2 {
+  font-size: clamp(22px, 3.1vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  transition: color 0.2s;
+}
+.service summary:hover h2,
+.service[open] h2 {
+  color: var(--sage-deep);
+}
+.svc-summary {
+  margin-top: 8px;
+  font-size: 16.5px;
+}
+.svc-toggle {
+  width: 72px;
+  height: 44px;
+  border-radius: 99px;
+}
+.service[open] .svc-toggle {
+  transform: none;
+}
+.svc-toggle svg {
+  transition: transform 0.3s;
+}
+.service[open] .svc-toggle svg {
+  transform: rotate(180deg);
+}
+.service-body {
+  padding: 8px 0 clamp(36px, 5vw, 64px);
+}
+.service .intro,
+.service .note {
+  text-align: left;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+.service .intro {
+  color: var(--ink);
+  font-size: 18px;
+}
+.service .note {
+  padding: 20px 24px;
+  border-radius: var(--r-md);
+}
+.service .checklist {
+  gap: 0;
+}
+.service .checklist li {
+  padding: 14px 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+}
+.service .checklist .item-icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  background: none;
+}
+.service .checklist .item-icon svg {
+  width: 21px;
+  height: 21px;
+}
+@media (max-width: 560px) {
+  .svc-toggle {
+    width: 52px;
+    height: 36px;
+  }
+}
+
+/* ---------- Contact ---------- */
+.contact-card,
+.booking-form,
+.contact-map {
+  border: 0;
+  border-radius: var(--r-md);
+  box-shadow: none;
+}
+.contact-map iframe {
+  border-radius: 20px;
+}
+.contact-card .phone-big {
+  font-size: clamp(38px, 4.2vw, 60px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 0;
+  background: none;
+}
+
+/* high contrast keeps the edges these shapes lost */
+html[data-contrast] .contact-card,
+html[data-contrast] .booking-form,
+html[data-contrast] .essence-card {
+  border: 1px solid var(--line);
+}
+
+html[data-dark] .card {
+  --muted: #a3b8ba;
+}
+.about-intro h1 {
+  font-size: clamp(46px, 7vw, 100px);
+}
+
+/* Despre: the three labels sit under the portrait, in one quiet group */
+.about-photo {
+  padding-bottom: 0;
+}
+.about-photo .about-tags {
+  position: static;
+  translate: none;
+  width: auto;
+  max-width: 460px;
+  margin-top: 18px;
+}
+.about-photo .about-tags li {
+  background: var(--sage-soft);
+  font-weight: 400;
+}
+@media (min-width: 861px) {
+  .about-photo .arch {
+    width: min(440px, calc((100svh - 72px - 170px) * 0.77));
+  }
+  .about-photo {
+    justify-self: center;
+  }
+}
+@media (max-width: 860px) {
+  .about-photo .arch {
+    max-width: 300px;
+  }
+  .about-photo .about-tags {
+    margin-inline: auto;
+  }
+  .about-intro .hero-actions {
+    align-items: flex-start;
+  }
+}
+
+/* Articole: a shorter heading, so the newest article is in the first screen */
+.page-head:has(+ .wrap .article-tools) {
+  padding-block: clamp(20px, 3.4vh, 40px) clamp(14px, 2vh, 22px);
+}
+.page-head:has(+ .wrap .article-tools) h1 {
+  font-size: clamp(42px, 5.2vw, 76px);
+}
+.page-head:has(+ .wrap .article-tools) p {
+  margin-top: 10px;
+  font-size: 17px;
+}
+.article-list:not(.is-filtered) > .card:first-child h3 {
+  font-size: clamp(25px, 2.9vw, 42px);
+}
+
+/* the direct WhatsApp button keeps its label on one line */
+.contact-card .actions .btn {
+  padding-inline: 14px;
+}
+/* phones: the emergency number is never under the round "back to top" button */
+@media (max-width: 760px) {
+  .footer-bottom {
+    padding-inline: 44px;
+    text-wrap: balance;
   }
 }

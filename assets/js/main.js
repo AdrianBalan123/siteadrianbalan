@@ -9,20 +9,11 @@
     if (img.complete && !img.naturalWidth) dropSrcset(img);
   });
 
-  // the site uses clean addresses (/despre); a local preview serves /despre.html — both count
-  var isPage = function (path, page) {
-    var p = path.replace(/\.html$/, '').replace(/\/index$/, '/');
-    return p === page || (page === '/' && p === '');
-  };
-
   var EN = document.documentElement.lang === 'en';
   // no motion: asked for in the device settings or in the accessibility menu (early.js)
   var still = function () {
     return window.abA11y ? window.abA11y.still() : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
-  var HOMES = ['/', '/en'];
-  var ABOUTS = ['/despre', '/en/about'];
-  var isAny = function (path, list) { return list.some(function (p) { return isPage(path, p); }); };
 
   // run `fn` only once the calls stop for `ms` (typing, resizing)
   var debounce = function (fn, ms) {
@@ -259,125 +250,6 @@
     });
   }
 
-  // Prima pagină: butoanele au exact lățimea celui mai lung rând din paragraful de deasupra
-  var lead = document.querySelector('.hero-full .hero-lead');
-  var actions = document.querySelector('.hero-full .hero-actions');
-  if (lead && actions && document.createRange) {
-    var fit = function () {
-      actions.style.width = '';
-      var range = document.createRange();
-      range.selectNodeContents(lead);
-      var rects = Array.prototype.slice.call(range.getClientRects());
-      if (!rects.length) return;
-      var left = Math.min.apply(null, rects.map(function (r) { return r.left; }));
-      var right = Math.max.apply(null, rects.map(function (r) { return r.right; }));
-      actions.style.width = Math.ceil(right - left) + 'px';
-    };
-    fit();
-    window.addEventListener('resize', debounce(fit, 120));
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  }
-
-  // Prima pagină: primul scroll în jos (rotiță sau swipe) duce la pagina Despre
-  var heroFull = document.querySelector('.hero-full');
-  if (heroFull) {
-    var next = heroFull.dataset.next;
-    var going = false;
-    // the browser may already have scrolled a bit when the event arrives
-    var nearTop = function () {
-      return window.scrollY < heroFull.offsetHeight / 2;
-    };
-    var supportsCrossDoc = 'onpagereveal' in window; // cross-document view transitions (Chrome, Edge, Safari 18.2+)
-    var go = function () {
-      if (going) return;
-      going = true;
-      if (supportsCrossDoc || still()) {
-        window.location.href = next;
-        return;
-      }
-      // other browsers: slide the page up ourselves, then open Despre (already downloaded)
-      document.documentElement.classList.add('leaving');
-      setTimeout(function () { window.location.href = next; }, 380);
-    };
-    // mark this navigation so the CSS can use the "scroll up" animation
-    window.addEventListener('pageswap', function (e) {
-      if (e.viewTransition && e.activation && isAny(new URL(e.activation.entry.url).pathname, ABOUTS)) {
-        e.viewTransition.types.add('to-about');
-      }
-    });
-    // coming back with the back button: undo the fallback animation
-    window.addEventListener('pageshow', function () {
-      going = false;
-      document.documentElement.classList.remove('leaving');
-    });
-    window.addEventListener('wheel', function (e) {
-      if (e.deltaY > 10 && nearTop()) go();
-    }, { passive: true });
-    // Touch: the page opens Despre once the finger lifts after a clear upward swipe (long enough or
-    // quick, and more vertical than sideways), never in the middle of the gesture, so the browser's
-    // own scrolling is never interrupted. A sideways drag on the brain only turns it.
-    var t0 = null;
-    window.addEventListener('touchstart', function (e) {
-      var t = e.touches[0];
-      t0 = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
-    }, { passive: true });
-    window.addEventListener('touchcancel', function () { t0 = null; }, { passive: true });
-    window.addEventListener('touchend', function (e) {
-      if (!t0) return;
-      var t = e.changedTouches[0];
-      var dy = t0.y - t.clientY, dx = Math.abs(t.clientX - t0.x), dt = Date.now() - t0.at;
-      t0 = null;
-      if (dy > 40 && dy > dx * 1.3 && (dy > 90 || dt < 450) && nearTop()) go();
-    }, { passive: true });
-  }
-
-  // Despre: dacă ai venit de pe prima pagină, scroll în sus cu rotița când ești sus de tot te duce
-  // înapoi. Doar dacă pagina stătea deja sus, nu când ajungi sus din inerție. Pe ecranele tactile
-  // nu: acolo glisarea în jos e a browserului (efectul elastic, reîncărcarea), iar înapoi merge
-  // cu gestul obișnuit de „înapoi” sau din meniu.
-  (function () {
-    if (!isAny(location.pathname, ABOUTS)) return;
-    var ref = '';
-    try { ref = document.referrer ? new URL(document.referrer).pathname : ''; } catch (err) {}
-    var cameFromHome = isAny(ref, HOMES) && document.referrer.indexOf(location.origin) === 0;
-    if (!cameFromHome) return;
-    var supportsCrossDoc = 'onpagereveal' in window;
-    var going = false;
-    // since when the page has been resting at the very top (0 = not at the top);
-    // updated from scroll events, which arrive after the wheel event that caused them
-    var topSince = window.scrollY <= 0 ? Date.now() : 0;
-    window.addEventListener('scroll', function () {
-      if (window.scrollY > 0) topSince = 0;
-      else if (!topSince) topSince = Date.now();
-    }, { passive: true });
-    var settledAtTop = function () {
-      return topSince > 0 && window.scrollY <= 0 && Date.now() - topSince > 400;
-    };
-    var open = function () {
-      if (history.length > 1) history.back();
-      else window.location.href = EN ? '/en' : '/';
-    };
-    var back = function () {
-      if (going) return;
-      going = true;
-      if (supportsCrossDoc || still()) return open();
-      document.documentElement.classList.add('leaving-down');
-      setTimeout(open, 380);
-    };
-    window.addEventListener('pageswap', function (e) {
-      if (!e.viewTransition || !e.activation) return;
-      var to = new URL(e.activation.entry.url).pathname;
-      if (isAny(to, HOMES)) e.viewTransition.types.add('to-landing');
-    });
-    window.addEventListener('pageshow', function () {
-      going = false;
-      document.documentElement.classList.remove('leaving-down');
-    });
-    window.addEventListener('wheel', function (e) {
-      if (e.deltaY < -10 && settledAtTop()) back();
-    }, { passive: true });
-  })();
-
   // Carusel recenzii (pagina Despre): săgeți, buline, tastatură și swipe
   var stage = document.querySelector('.quote-stage');
   if (stage) {
@@ -418,7 +290,7 @@
     };
     var start = function () {
       stop();
-      if (reduced || paused || document.hidden) return;
+      if (reduced || paused || document.hidden || window.innerWidth < 861) return; // phones: only by hand
       timer = setInterval(function () { show(current + 1); }, 7000);
     };
     var pause = function (v) {
@@ -459,6 +331,9 @@
 (function () {
   var box = document.getElementById('alte-articole');
   if (!box || !window.fetch) return;
+  // on the home page the three newest articles are already in the page; they change only if a newer one was
+  // published from the admin since the page was generated
+  var had = Array.prototype.map.call(box.querySelectorAll('a.card'), function (a) { return a.getAttribute('href'); }).join();
   var slug = box.dataset.slug;
   var esc = function (s) {
     return String(s || '').replace(/[&<>"']/g, function (c) {
@@ -475,9 +350,10 @@
       var out = [];
       for (var k = 1; out.length < 3 && k < all.length; k++) out.push(all[(i + k + all.length) % all.length]);
       if (!out.length) return;
+      if (had && had === out.map(function (a) { return '/articole/' + a.slug; }).join()) return;
       box.querySelector('.cards').innerHTML = out.map(function (a) {
         var t = a.thumbnail
-          ? '<img src="' + esc(a.thumbnail) + '" srcset="' + [384, 640, 828].map(function (w) { return '/_vercel/image?url=' + encodeURIComponent(a.thumbnail) + '&w=' + w + '&q=75 ' + w + 'w'; }).join(', ') + '" sizes="(max-width: 760px) 100vw, 380px" alt=" loading="lazy" decoding="async">'
+          ? '<img src="' + esc(a.thumbnail) + '" srcset="' + [384, 640, 828].map(function (w) { return '/_vercel/image?url=' + encodeURIComponent(a.thumbnail) + '&w=' + w + '&q=75 ' + w + 'w'; }).join(', ') + '" sizes="(max-width: 760px) 100vw, 380px" alt="" loading="lazy" decoding="async">'
           : '<div class="thumb-fallback"><svg viewBox="200 15 570 925" aria-hidden="true"><path d="M444 22 583 403h-27L444 90 268 580h-26zM207 432h214v20H207z" fill="currentColor"/><path d="M467 442h88c105 0 165 58 165 126 0 47-20 72-70 102 60 20 100 60 100 125 0 80-60 125-175 125H467z" fill="none" stroke="currentColor" stroke-width="20"/></svg></div>';
         return '<a href="/articole/' + esc(a.slug) + '" class="card"><div class="thumb">' + t + '<span class="card-arrow" aria-hidden="true">' + arrow + '</span></div><div class="card-body"><h3>' + esc(a.title) + '</h3><span class="meta">' + book + ' ' + (a.readingMinutes || 1) + ' min de citit</span></div></a>';
       }).join('');
@@ -626,7 +502,7 @@
     if (!c) return;
     A.set(c.dataset.set, c.checked);
     // the brain and the carousel read the motion setting when the page loads
-    if (c.dataset.set === 'motion' && c.checked && document.querySelector('.hero-brain, .quote-stage')) location.reload();
+    if (c.dataset.set === 'motion' && c.checked && document.querySelector('.brain, .thread, .quote-stage')) location.reload();
   });
   panel.querySelector('.a11y-reset').addEventListener('click', function () {
     A.reset();
@@ -641,6 +517,7 @@
 (function () {
   var fabs = document.querySelectorAll('.fab, .to-top');
   if (!fabs.length) return;
+  var opening = document.querySelector('.opening');
   var lastY = window.scrollY, ticking = false;
   var hide = function (on) { document.documentElement.classList.toggle('fabs-away', on); };
   var update = function () {
@@ -648,11 +525,13 @@
     var y = window.scrollY;
     var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 8;
     if (document.activeElement && document.activeElement.matches('input, select, textarea')) hide(true);
-    else if (y < 80 || atEnd) hide(false);
+    else if (y < 80) hide(!!opening); // the home page starts with its own contact buttons
+    else if (atEnd) hide(false);
     else if (y > lastY + 4) hide(true);
     else if (y < lastY - 4) hide(false);
     lastY = y;
   };
+  if (opening) update();
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
