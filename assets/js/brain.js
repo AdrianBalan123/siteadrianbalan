@@ -141,6 +141,7 @@
   var back = document.querySelector('.thread');
   var bctx = back.getContext('2d');
   var wordFrom = document.querySelector('.stage-from'), wordTo = document.querySelector('.stage-to');
+  var goal = document.querySelector('.opening-actions .btn-primary'), words = document.querySelector('.opening-text');
   var LINES = 13, SPREAD = 1.15; // threads on each side; how far round the brain they reach (radians)
   var seed = 11; // a small seeded random, so the tangle is the same drawing at every visit
   var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -162,6 +163,7 @@
   var W = 0, H = 0, scale = 1, cx = 0, cy = 0;
   var fine = 1; // a small brain is drawn with thinner lines and smaller points
   var BW = 0, BH = 0, ox = 0, oy = 0, tall = false, room = 1;
+  var end = null;
   var small = window.matchMedia('(pointer: coarse)').matches;
   var fit = function (c, g, max) {
     var dpr = Math.min(window.devicePixelRatio || 1, max), w = c.clientWidth, h = c.clientHeight;
@@ -171,7 +173,7 @@
   };
   var size = function () {
     fit(canvas, ctx, small ? 2 : 1.5);
-    fit(back, bctx, 2);
+    fit(back, bctx, small ? 1.75 : 2);
     W = canvas.clientWidth;
     H = canvas.clientHeight;
     BW = back.clientWidth;
@@ -187,6 +189,9 @@
     oy = (k.top - b.top) / z;
     // home.css decides whether the words are stacked (phones) or side by side
     tall = getComputedStyle(wordFrom.parentNode).flexDirection === 'column';
+    // phones: where the calm threads end, the contact button (measured without its entrance animation)
+    var down = -back.offsetTop;
+    end = { x: goal.offsetLeft + goal.offsetWidth / 2, w: goal.offsetWidth, top: goal.offsetTop + down, bottom: goal.offsetTop + goal.offsetHeight + down, tx: words.offsetLeft, ty: words.offsetTop + down };
     room = tall ? wordTo.offsetTop - wordFrom.offsetTop - wordFrom.offsetHeight : wordTo.offsetLeft - wordFrom.offsetLeft - wordFrom.offsetWidth;
     shade();
   };
@@ -223,7 +228,7 @@
     pulses.push({ a: from, b: nb[Math.floor(rand() * nb.length)], k: 0, hops: hops, speed: 0.035 + rand() * 0.03 });
   };
   // signals: in on a tangled thread, across the brain link by link, out on a calm one
-  var signals = [], nextSignal = 1.6;
+  var signals = [], nextSignal = 1.6, rang = 0;
   var send = function (from, lane) {
     var out = threads[LINES + Math.floor(rand() * LINES)];
     signals.push(lane ? { at: 0, k: 0, lane: lane, out: out } : { at: 1, k: 0, way: route(from, out.node), out: out });
@@ -308,12 +313,13 @@
     ex += ox; ey += oy;
     var em = tall ? ey : ex, ec = tall ? ex : ey;
     // the far end: gathered in a bundle on the side of "simptom", evenly spread on the side of "soluție"
-    var fm = th.dir < 0 ? -40 : tall ? L + 10 : L + 40;
-    var fc = th.dir < 0 ? S * (0.45 + (th.q - 0.5) * 0.62) : tall ? S * (0.04 + 0.92 * th.q) : S * (0.1 + 0.74 * th.q);
+    var fm = th.dir < 0 ? -40 : tall ? end.top + 8 : L + 40;
+    var fc = th.dir < 0 ? S * (0.45 + (th.q - 0.5) * 0.62) : tall ? end.x + (th.q - 0.5) * end.w * 0.72 : S * (0.1 + 0.74 * th.q);
     var D = Math.abs(em - fm);
     // a curve that meets the brain head-on
     var nm = em + th.m * D * 0.26, nc = ec + th.c * D * 0.26, hm = fm - th.dir * D * 0.5;
-    var N = small ? 44 : Math.max(56, Math.min(90, Math.round(D / 6)));
+    var N = small ? (th.dir > 0 && calm === 1 ? 18 : 44) : Math.max(56, Math.min(90, Math.round(D / 6)));
+    // (calm threads are plain curves: a few points are enough)
     var drift = t * th.speed, pts = th.pts, turns = tall ? 2.1 : 3.3; // a short way has room for fewer turns
     var tangled = th.dir < 0 || calm < 1, d = -turns / N;
     pts.length = 0;
@@ -341,7 +347,7 @@
         m += sn[2] * loops;
         step(0); step(1); step(2);
       }
-      if (th.dir > 0) { c += sn[3] * S * 0.022 * smooth(u / 0.4); step(3); }
+      if (th.dir > 0) { c += sn[3] * S * 0.022 * smooth(u / 0.4) * (tall ? smooth(v / 0.4) : 1); step(3); }
       pts.push(tall ? c : m, tall ? m : c);
     }
   };
@@ -361,6 +367,19 @@
         bctx.lineTo(p[p.length - 2], p[p.length - 1]);
         bctx.stroke();
       }
+    }
+    if (tall && calm > 0) { // one thread leaves the button and leads to the text below
+      var ty = end.ty - 14, half = (ty - end.bottom) * 0.6;
+      bctx.globalAlpha = calm;
+      bctx.beginPath();
+      bctx.moveTo(end.x, end.bottom - 4);
+      bctx.bezierCurveTo(end.x, end.bottom + half, end.tx + 5, ty - half, end.tx + 5, ty);
+      bctx.stroke();
+      bctx.fillStyle = 'rgb(' + SAGE + ')';
+      bctx.beginPath();
+      bctx.arc(end.tx + 5, ty, 3.2, 0, Math.PI * 2);
+      bctx.fill();
+      bctx.globalAlpha = 1;
     }
   };
   var onThread = function (th, u, rgb, strength) {
@@ -472,7 +491,14 @@
       } else { // going out, calm
         g.k += 0.0085 * f;
         onThread(g.out, g.k, SAGE, Math.min(1, (1 - g.k) * 3));
-        if (g.k >= 1) signals.splice(i, 1);
+        if (g.k >= 1) {
+          signals.splice(i, 1);
+          // phones: the button answers with a soft ring when a signal reaches it
+          if (tall && goal.animate && t - rang > 1.2) {
+            rang = t;
+            goal.animate([{ boxShadow: '0 0 0 0 rgba(' + SAGE + ', 0.45)' }, { boxShadow: '0 0 0 13px rgba(' + SAGE + ', 0)' }], { duration: 900, easing: 'ease-out' });
+          }
+        }
       }
     }
     // small sparks that wander on their own

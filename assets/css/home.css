@@ -11,29 +11,28 @@ html[data-text='3'] {
 }
 
 /* ---------- opening: simptom, the brain, soluție ----------
-   Phones: one above the other, all of it on the first screen, down to the buttons.
+   Phones: one above the other, they are the whole first screen; the calm threads gather into the contact button at its
+   bottom, and one of them goes on to the text below (brain.js).
    Wide screens: on one line, the brain between the words (see "side by side" below; brain.js reads the direction from here). */
 .opening {
   --screen: calc(100vh / var(--zoom, 1));
   --screen: calc(100svh / var(--zoom, 1));
   --fs: calc(min(20.5vw, 11.8svh) / var(--zoom, 1)); /* the size of the two words; everything else follows it */
-  --foot: 250px; /* the text and the buttons under them */
-  /* the brain takes what is left of the screen, so the buttons sit at its very bottom on any phone */
-  --core-h: clamp(168px, calc(var(--screen) - 73px - var(--foot) - 34px - 1.24 * var(--fs)), calc(125vw / var(--zoom, 1)));
+  --foot: 140px; /* the button under them, with the room for the threads to gather above it */
+  /* the brain takes what is left of the screen, so the button sits at its very bottom on any phone */
+  --core-h: clamp(168px, calc(var(--screen) - 73px - var(--foot) - 34px - 1.24 * var(--fs)), calc(150vw / var(--zoom, 1)));
+  --first: calc(73px + 34px + 1.24 * var(--fs) + var(--core-h) + var(--foot)); /* the first screen, header included */
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(var(--screen) - 73px);
   padding-inline: var(--gutter);
-}
-html[lang='en'] .opening {
-  --foot: 284px;
 }
 /* the soft colours of the first screen: rose behind the brain, a breath of sage in the corners */
 .opening::before {
   content: '';
   position: absolute;
-  inset: -72px 0 0;
+  inset: -73px 0 auto;
+  height: var(--first);
   pointer-events: none;
   background:
     radial-gradient(75% 30% at 50% 42%, rgba(221, 165, 165, 0.32) 0%, rgba(246, 230, 228, 0.4) 50%, transparent 100%),
@@ -47,14 +46,13 @@ html[data-dark] .opening::before {
   --thread-from: rgba(201, 125, 125, 0.55);
   --thread-to: rgba(95, 129, 112, 0.55);
   position: absolute;
-  inset: -72px 0 auto;
+  inset: -73px 0 auto;
   width: 100%;
-  /* down to the end of "soluție", where the small text begins */
-  height: calc(72px + 40px + var(--core-h) + 1.5 * var(--fs));
+  height: calc(var(--first) + 64px); /* past the button, to the start of the text */
   pointer-events: none;
-  /* it fades out under the menu and before the small text */
-  -webkit-mask-image: linear-gradient(transparent 60px, #000 130px, #000 calc(100% - 60px), transparent);
-  mask-image: linear-gradient(transparent 60px, #000 130px, #000 calc(100% - 60px), transparent);
+  /* it fades out under the menu */
+  -webkit-mask-image: linear-gradient(transparent 60px, #000 130px);
+  mask-image: linear-gradient(transparent 60px, #000 130px);
 }
 html[data-dark] .thread {
   --thread-from: rgba(217, 156, 156, 0.42);
@@ -146,60 +144,49 @@ html[data-dark] .brain {
     cursor: grabbing;
   }
 }
-.opening-foot {
+/* the contact button closes the first screen; the text and the second button follow under it */
+.opening-foot,
+.opening-actions {
+  display: contents;
+}
+.opening-actions .btn {
   position: relative;
-  display: grid;
-  gap: 18px;
-  margin-top: auto;
-  padding: 22px 0 14px;
+  justify-content: center;
+}
+.opening-actions .btn-primary {
+  order: 1;
+  align-self: center;
+  width: min(100%, 290px);
+  min-height: 54px;
+  margin-top: 56px;
+  font-size: 17px;
+}
+.opening-text {
+  position: relative;
+  order: 2;
+  margin-top: 98px; /* 30px still on the first screen, so the thread shows that the page goes on */
 }
 .opening-text p {
   color: var(--muted);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.55;
 }
 .opening-text .opening-sub {
-  margin-bottom: 4px;
+  margin-bottom: 12px;
   color: var(--ink);
-  font-size: 19px;
+  font-size: clamp(27px, 7.4vw, 40px);
   font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.opening-actions .btn-ghost {
+  order: 3;
+  align-self: flex-start;
+  margin-top: 22px;
 }
 .opening-rule {
   display: none;
-}
-.opening-actions {
-  display: grid;
-  /* two in a row; one under the other when large text leaves no room */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--half, 154px)), 1fr));
-  gap: 10px;
-}
-.opening-actions .btn {
-  justify-content: center;
-  padding-inline: 8px;
-}
-@media (max-width: 379px) {
-  .opening {
-    --foot: 276px;
-  }
-  .opening-actions {
-    --half: 126px;
-  }
-  .opening-actions .btn svg {
-    display: none;
-  }
-  .opening-actions .btn {
-    padding-inline: 4px;
-    font-size: 15px;
-  }
-}
-
-/* upright tablets: the text needs fewer lines, the brain gets the room */
-@media (min-width: 600px) {
-  .opening {
-    --foot: 180px;
-  }
 }
 
 /* side by side: any screen wide enough for the three to share a line */
@@ -208,9 +195,12 @@ html[data-dark] .brain {
     --fs: calc(min(6.8vw, 12.4svh, 148px) / var(--zoom, 1));
     display: grid;
     grid-template-rows: 1fr auto;
+    min-height: calc(var(--screen) - 73px);
     padding-inline: 0;
   }
   .opening::before {
+    inset: -72px 0 0;
+    height: auto;
     background:
       radial-gradient(26% 40% at 50% 46%, rgba(221, 165, 165, 0.34) 0%, rgba(246, 230, 228, 0.4) 50%, transparent 100%),
       radial-gradient(34% 46% at 0% 0%, rgba(123, 158, 137, 0.24) 0%, transparent 100%),
@@ -246,17 +236,26 @@ html[data-dark] .brain {
     margin: 0 -0.42em;
   }
   .opening-foot {
+    position: relative;
+    display: grid;
     grid-template-columns: minmax(0, 30rem) 1fr auto;
     align-items: end;
     gap: clamp(24px, 4vw, 64px);
-    margin-top: 0;
     padding: 0 clamp(20px, 3.4vw, 56px) clamp(24px, 4.4vh, 44px);
   }
+  .opening-text {
+    order: 0;
+    margin-top: 0;
+  }
   .opening-text p {
+    font-size: 16px;
     line-height: 1.6;
   }
   .opening-text .opening-sub {
     margin-bottom: 6px;
+    font-size: 19px;
+    line-height: 1.6;
+    letter-spacing: -0.015em;
   }
   .opening-rule {
     display: block;
@@ -266,9 +265,13 @@ html[data-dark] .brain {
   }
   .opening-actions {
     display: flex;
+    gap: 10px;
   }
   .opening-actions .btn {
-    padding-inline: 22px;
+    width: auto;
+    min-height: 48px;
+    margin-top: 0;
+    font-size: 16px;
   }
 }
 /* a phone held sideways: little height, so the line is smaller and the text sits right under it */
@@ -316,7 +319,7 @@ html[data-dark] .brain {
     animation: rule-in 1.1s 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   html:not(.no-intro) .opening-text,
-  html:not(.no-intro) .opening-actions {
+  html:not(.no-intro) .opening-actions .btn {
     animation: fade-up 0.8s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
