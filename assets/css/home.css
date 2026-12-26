@@ -20,8 +20,8 @@ html[data-text='3'] {
   --fs: calc(min(20.5vw, 11.8svh) / var(--zoom, 1)); /* the size of the two words; everything else follows it */
   --foot: 140px; /* the button under them, with the room for the threads to gather above it */
   /* the brain takes what is left of the screen, so the button sits at its very bottom on any phone */
-  --core-h: clamp(168px, calc(var(--screen) - 73px - var(--foot) - 34px - 1.24 * var(--fs)), calc(150vw / var(--zoom, 1)));
-  --first: calc(73px + 34px + 1.24 * var(--fs) + var(--core-h) + var(--foot)); /* the first screen, header included */
+  --core-h: clamp(168px, calc(var(--screen) - 73px - var(--foot) - 58px - 1.44 * var(--fs)), calc(150vw / var(--zoom, 1)));
+  --first: calc(73px + 58px + 1.44 * var(--fs) + var(--core-h) + var(--foot)); /* the first screen, header included */
   position: relative;
   display: flex;
   flex-direction: column;
@@ -65,6 +65,7 @@ html[data-dark] .thread {
   padding-top: 12px;
   font-size: var(--fs);
   line-height: 1;
+  text-align: center;
 }
 .stage-word {
   position: relative;
@@ -74,19 +75,12 @@ html[data-dark] .thread {
 }
 .stage-word small {
   display: block;
-  margin: 0 0 0.05em 0.1em;
+  margin-bottom: 0.05em;
   font-size: 19px;
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1;
   color: var(--muted);
-}
-.stage-to {
-  text-align: right;
-}
-.stage-to small {
-  display: inline;
-  margin: 0 0.35em 0 0;
 }
 .stage-to b {
   font-weight: inherit;
@@ -116,7 +110,7 @@ html[data-dark] .thread {
 .core {
   flex: none;
   height: var(--core-h);
-  margin: -0.34em calc(-1 * var(--gutter)) -0.42em; /* from one edge of the screen to the other */
+  margin: -0.34em calc(-1 * var(--gutter)) -0.22em; /* from one edge of the screen to the other */
 }
 .brain {
   --brain: 95, 129, 112;
@@ -164,6 +158,7 @@ html[data-dark] .brain {
 .opening-text {
   position: relative;
   order: 2;
+  text-align: center;
   margin-top: 98px; /* 30px still on the first screen, so the thread shows that the page goes on */
 }
 .opening-text p {
@@ -182,7 +177,7 @@ html[data-dark] .brain {
 }
 .opening-actions .btn-ghost {
   order: 3;
-  align-self: flex-start;
+  align-self: center;
   margin-top: 22px;
 }
 .opening-rule {
@@ -222,8 +217,7 @@ html[data-dark] .brain {
     padding-top: 0;
   }
   /* the small connecting words hang above the big ones, so the big ones stay level with the brain */
-  .stage-word small,
-  .stage-to small {
+  .stage-word small {
     position: absolute;
     left: 0.12em;
     bottom: 100%;
@@ -246,6 +240,7 @@ html[data-dark] .brain {
   .opening-text {
     order: 0;
     margin-top: 0;
+    text-align: left;
   }
   .opening-text p {
     font-size: 16px;
@@ -327,9 +322,9 @@ html[data-dark] .brain {
   to { background-position: 100% 50%; }
 }
 @keyframes word-apart {
-  0%, 14% { transform: translateY(calc(var(--away) * (var(--core-h) / 2 - 0.44em))); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
-  30% { transform: translateY(calc(var(--away) * (var(--core-h) / 2 - 0.44em) * 0.93)); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
-  58% { transform: translateY(calc(var(--away) * (var(--core-h) / 2 - 0.44em) * 0.5)); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  0%, 14% { transform: translateY(calc(var(--away) * (var(--core-h) / 2 - 0.34em))); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+  30% { transform: translateY(calc(var(--away) * (var(--core-h) / 2 - 0.34em) * 0.93)); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  58% { transform: translateY(calc(var(--away) * (var(--core-h) / 2 - 0.34em) * 0.5)); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
   96%, 100% { transform: none; }
 }
 @media (min-width: 901px), (min-width: 640px) and (orientation: landscape) {
@@ -379,7 +374,9 @@ a:focus-visible > .go-pill {
 .belief-grid {
   display: grid;
   align-items: center;
+  justify-items: center;
   gap: clamp(28px, 6vw, 96px);
+  text-align: center;
 }
 .belief-photo {
   width: min(210px, 56vw);
@@ -398,6 +395,8 @@ a:focus-visible > .go-pill {
 @media (min-width: 861px) {
   .belief-grid {
     grid-template-columns: clamp(200px, 23vw, 330px) minmax(0, 1fr);
+    justify-items: stretch;
+    text-align: left;
   }
   .belief-photo {
     width: auto;
@@ -430,6 +429,12 @@ html[data-contrast] .belief-text span {
   border-radius: var(--r-lg);
   background: var(--night);
   color: #fff;
+  text-align: center;
+}
+@media (min-width: 861px) {
+  .mind {
+    text-align: left;
+  }
 }
 .mind h2 {
   font-size: 19px;
@@ -531,11 +536,15 @@ html[data-contrast] .belief-text span {
   font-size: 16px;
   line-height: 1.5;
 }
+.help-head {
+  text-align: center;
+}
 @media (min-width: 861px) {
   .help-grid {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   }
   .help-head {
+    text-align: left;
     position: sticky;
     top: 120px;
   }

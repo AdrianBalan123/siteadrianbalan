@@ -432,6 +432,9 @@
 (function () {
   var btn = document.querySelector('.to-top');
   if (!btn) return;
+  // phones: in the footer the same button sits in the row of icons
+  var up = document.querySelector('.footer-up button');
+  if (up) up.addEventListener('click', function () { btn.click(); });
   var ticking = false;
   var update = function () {
     ticking = false;
@@ -512,8 +515,8 @@
 })();
 
 // Butoanele rotunde de pe telefon (sună / WhatsApp / înapoi sus) nu stau peste text cât citești:
-// se ascund când derulezi în jos și revin când derulezi în sus. La capătul paginii rămâne doar „înapoi sus”:
-// subsolul are deja telefonul și WhatsApp-ul.
+// se ascund când derulezi în jos și revin când derulezi în sus. În dreptul subsolului dispar:
+// el le are deja pe toate trei.
 // Cât completezi formularul rămân ascunse.
 (function () {
   var fabs = document.querySelectorAll('.fab, .to-top');

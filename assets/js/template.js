@@ -291,6 +291,7 @@ ${logo(lang)}
 <li><a href="tel:${SITE.phoneTel}" aria-label="${esc(t.callColon)} ${esc(SITE.phoneDisplay)}" data-tip="${esc(SITE.phoneDisplay)}">${icon('phone')}</a></li>
 <li><a href="${waLink(lang)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.waWrite)}" data-tip="WhatsApp">${icon('whatsapp')}</a></li>
 <li><a href="${SITE.mapsUrl}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.cabinet)}: ${esc(SITE.address)} (${esc(t.mapWord)})" data-tip="${esc(SITE.address)}">${icon('pin')}</a></li>
+<li class="footer-up"><button type="button" aria-label="${esc(t.toTop)}">${icon('arrowUp')}</button></li>
 </ul>
 </div>
 <div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}<span class="footer-role">, ${esc(t.role.toLowerCase())}</span> · <a href="${PAGES.privacy[lang]}">${esc(t.privacy)}</a></span><span>${esc(t.emergency)}</span></div>

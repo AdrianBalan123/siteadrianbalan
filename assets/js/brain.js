@@ -191,7 +191,7 @@
     tall = getComputedStyle(wordFrom.parentNode).flexDirection === 'column';
     // phones: where the calm threads end, the contact button (measured without its entrance animation)
     var down = -back.offsetTop;
-    end = { x: goal.offsetLeft + goal.offsetWidth / 2, w: goal.offsetWidth, top: goal.offsetTop + down, bottom: goal.offsetTop + goal.offsetHeight + down, tx: words.offsetLeft, ty: words.offsetTop + down };
+    end = { x: goal.offsetLeft + goal.offsetWidth / 2, w: goal.offsetWidth, top: goal.offsetTop + down, bottom: goal.offsetTop + goal.offsetHeight + down, tx: words.offsetLeft + words.offsetWidth / 2, ty: words.offsetTop + down };
     room = tall ? wordTo.offsetTop - wordFrom.offsetTop - wordFrom.offsetHeight : wordTo.offsetLeft - wordFrom.offsetLeft - wordFrom.offsetWidth;
     shade();
   };
@@ -373,11 +373,11 @@
       bctx.globalAlpha = calm;
       bctx.beginPath();
       bctx.moveTo(end.x, end.bottom - 4);
-      bctx.bezierCurveTo(end.x, end.bottom + half, end.tx + 5, ty - half, end.tx + 5, ty);
+      bctx.bezierCurveTo(end.x, end.bottom + half, end.tx, ty - half, end.tx, ty);
       bctx.stroke();
       bctx.fillStyle = 'rgb(' + SAGE + ')';
       bctx.beginPath();
-      bctx.arc(end.tx + 5, ty, 3.2, 0, Math.PI * 2);
+      bctx.arc(end.tx, ty, 3.2, 0, Math.PI * 2);
       bctx.fill();
       bctx.globalAlpha = 1;
     }

@@ -3599,9 +3599,7 @@ article .cta-box h2 {
   .about-hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .about-intro,
-  .about-how-text,
-  main:has(.about-hero) .cta-box {
+  .about-how-text {
     text-align: left;
     text-wrap: wrap;
   }
@@ -3801,50 +3799,6 @@ html[data-dark] .card {
 .contact-card .actions .btn {
   padding-inline: 14px;
 }
-/* phones: a short footer. Name and icons, the pages on one row, the small print; the round
-   "back to top" button has its own corner on the right */
-@media (max-width: 760px) {
-  .site-footer {
-    margin-top: 32px;
-    padding-block: 20px 18px;
-  }
-  .footer-top {
-    row-gap: 6px;
-    padding-bottom: 8px;
-  }
-  .footer-top nav {
-    justify-self: stretch;
-  }
-  .footer-pages {
-    justify-content: space-between;
-    gap: 0 6px;
-    font-size: clamp(14px, 3.9vw, 16px);
-    letter-spacing: -0.015em;
-  }
-  .footer-pages a {
-    padding-inline: 0;
-  }
-  .footer-bottom {
-    flex-direction: column;
-    gap: 2px;
-    padding-right: 60px;
-    line-height: 1.5;
-    text-wrap: balance;
-  }
-  .footer-role {
-    display: none; /* it is already under the name, above */
-  }
-  /* the footer has its own call and WhatsApp icons (main.js) */
-  html.at-footer .fab {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-  html.at-footer .to-top {
-    bottom: 14px;
-  }
-}
-
 /* fingers need bigger targets than a mouse: at least 44px high, without changing how things look */
 @media (pointer: coarse) {
   .logo {
@@ -3875,10 +3829,169 @@ html[data-dark] .card {
     padding-block: 11px;
   }
 }
-/* the largest text size on a phone: the footer icons go under the name instead of past the edge */
-@media (max-width: 480px) {
-  html[data-text='3'] .footer-top {
+
+/* =====================================================================
+   Phones and upright tablets: one centre line.
+   Headings, short texts, photos, buttons, reviews and the footer are centred, like the brain on the first screen.
+   Only what reads along a left edge keeps it: rows with an arrow or an icon, long paragraphs, articles, form fields.
+   (The home page's own sections do the same in home.css.)
+   ===================================================================== */
+.footer-up {
+  display: none; /* wide screens have the floating button */
+}
+@media (max-width: 860px) {
+  .page-head,
+  main:has(.services) .page-head,
+  .section-head,
+  .quote-head,
+  .about-intro,
+  .about-how-text h2,
+  .essence-card,
+  .cta-box,
+  .card-body,
+  .contact-direct,
+  .booking-form h2,
+  .booking-form h2 + p {
+    text-align: center;
+  }
+  .page-head h1,
+  .page-head p,
+  .section-head h2,
+  .quote-head h2,
+  .quote-head p,
+  .about-intro > p,
+  .about-intro > p:not(.pill):not(.lead),
+  .about-quote blockquote,
+  .essence-card p,
+  .cta-box p,
+  .card h3 {
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-intro .hero-actions {
+    align-items: center;
+    justify-content: center;
+  }
+  .quote-carousel .quote-stage,
+  .quote-carousel .trust-note {
+    text-align: center;
+  }
+  .quote-carousel .quote-slide {
+    align-items: center;
+  }
+  .quote-carousel .quote-slide blockquote {
+    text-wrap: balance;
+  }
+  .quote-controls {
+    justify-content: center;
+  }
+  .card .meta {
+    justify-content: center;
+  }
+  .contact-address {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+}
+/* phones: a short footer on the same centre line; name, icons (with "back to top" among them), pages, small print */
+@media (max-width: 760px) {
+  .site-footer {
+    margin-top: 32px;
+    padding-block: 22px 20px;
+  }
+  .footer-top,
+  .footer-bottom {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 0;
+    text-align: center;
+  }
+  .site-footer .footer-contact {
+    order: 1;
+    justify-self: center;
+    gap: 12px;
+  }
+  .footer-up {
+    display: block;
+  }
+  .footer-up button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: none;
+    color: var(--sage-deep);
+  }
+  .footer-top nav {
+    order: 2;
+    align-self: stretch;
+  }
+  .footer-pages {
+    justify-content: center;
+    gap: 0 clamp(6px, 2.6vw, 18px);
+    font-size: clamp(14px, 3.9vw, 16px);
+    letter-spacing: -0.015em;
+  }
+  .footer-pages a {
+    padding-inline: 0;
+  }
+  .footer-bottom {
+    gap: 2px;
+    margin-top: 6px;
+    padding-inline: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  html[lang='en'] .footer-pages {
+    font-size: clamp(13px, 3.55vw, 16px); /* longer names, still on one row */
+  }
+  .footer-role {
+    display: none; /* it is already under the name, above */
+  }
+  /* the footer has these buttons itself (main.js) */
+  html.at-footer .fab,
+  html.at-footer .to-top.is-visible {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+/* two rows of links, three and two, where five do not fit: very narrow screens and the larger text sizes */
+@media (max-width: 345px) {
+  .site-footer .footer-pages {
+    max-width: 15.5em;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 480px) {
+  html[data-text] .site-footer .footer-pages {
+    max-width: 15.5em;
+    margin-inline: auto;
+  }
+}
+/* "Sună" and "WhatsApp": side by side while the words fit inside, otherwise one under the other */
+@media (max-width: 480px) {
+  .cta-box .contact-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(134px, 1fr)); /* always equal, so the pair stays centred */
+  }
+  .cta-box .contact-pair .btn {
+    padding-inline: 10px;
   }
 }
