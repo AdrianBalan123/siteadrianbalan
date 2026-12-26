@@ -3823,3 +3823,41 @@ html[data-dark] .card {
     text-wrap: balance;
   }
 }
+
+/* fingers need bigger targets than a mouse: at least 44px high, without changing how things look */
+@media (pointer: coarse) {
+  .logo {
+    min-height: 44px;
+  }
+  .topic-filters button,
+  .quiet-link,
+  .contact-address .text-link {
+    min-height: 44px;
+  }
+  .contact-address .text-link {
+    display: inline-flex;
+    align-items: center;
+  }
+  .quote-dots button {
+    width: 26px;
+    height: 44px;
+  }
+  .quote-dots button[aria-current='true'] {
+    width: 38px;
+  }
+  .share-top .share-btn,
+  .footer-contact a {
+    width: 44px;
+    height: 44px;
+  }
+  .footer-pages a {
+    padding-block: 11px;
+  }
+}
+/* the largest text size on a phone: the footer icons go under the name instead of past the edge */
+@media (max-width: 480px) {
+  html[data-text='3'] .footer-top {
+    display: flex;
+    flex-direction: column;
+  }
+}
