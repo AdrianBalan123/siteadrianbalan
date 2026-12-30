@@ -507,7 +507,7 @@ export function homePage(list = [], lang = 'ro') {
 <h1 class="sr-only">${esc(H.h1)}</h1>
 <div class="stage" aria-hidden="true">
 <span class="stage-word stage-from"><small>${esc(H.from)}</small>${esc(H.symptom)}</span>
-<div class="core"><canvas class="brain"></canvas></div>
+<div class="core"><div class="brain"></div></div>
 <span class="stage-word stage-to"><small>${esc(H.to)}</small><b>${esc(H.solution)}</b></span>
 </div>
 <div class="opening-foot">
